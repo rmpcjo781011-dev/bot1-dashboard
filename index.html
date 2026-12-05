@@ -128,15 +128,6 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     }
 
-    .strategy-pills {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
-      margin-bottom: 12px;
-    }
-
     .pill {
       flex: 0 0 auto;
       background: var(--surface-2);
@@ -159,14 +150,6 @@
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(34, 197, 94, 0.14));
       border-color: var(--accent);
       color: #ffffff;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
     }
 
     .seg-group {
@@ -289,12 +272,10 @@
     }
 
     th {
-      position: sticky;
-      top: 0;
+      position: static;
       background: var(--surface-2);
       color: var(--muted);
       font-weight: 600;
-      z-index: 1;
     }
 
     .badge {
@@ -365,19 +346,14 @@
       line-height: 1.5;
     }
 
-    /* 避免捲動時文字糊掉或貼頂 */
     .card, .kpi, .live-pill, .btn, .pill, .seg-btn {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    th {
-      position: static !important;
-    }
 
-    /* 左右分欄：左半邊直立式策略選擇，右半邊天數/指標/對照開關 */
     .split-selector {
       display: grid;
-      grid-template-columns: minmax(136px, 42%) minmax(0, 58%);
+      grid-template-columns: minmax(145px, 44%) minmax(0, 56%);
       gap: 10px;
       align-items: start;
     }
@@ -392,7 +368,7 @@
       width: 100%;
       text-align: left;
       padding: 8px 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       border-radius: 10px;
       white-space: nowrap;
       overflow: hidden;
@@ -427,7 +403,7 @@
         <h1>📈 機器人一號｜單一策略線性績效</h1>
         <div class="live-pill">
           <span class="dot"></span>
-          <span id="statusText">樣本展示模式・更新於 2026-12-05 19:35</span>
+          <span id="statusText">樣本展示模式・更新於 2026-12-06 01:00</span>
         </div>
       </div>
       <div class="actions">
@@ -439,7 +415,7 @@
     <div class="card drawer" id="configDrawer">
       <div style="font-weight:700; font-size:0.95rem;">即時資料連線設定（GitHub Raw / Gist JSON 或本機 JSON）</div>
       <div class="help-text">
-        目前預設載入機器人一號七大精選策略的 30 天示範資料。當你把公司電腦匯出的 <code>bot1_daily_stats.json</code> 推上 GitHub（或 Gist）後，貼上 JSON 網址即可自動即時更新，並支援自動輪詢與儲存於本機瀏覽器。
+        目前預設綁定 <code>rmpcjo781011-dev/bot1-dashboard</code> 的即時數據網址，開啟網頁即自動同步更新。
       </div>
       <div class="drawer-grid">
         <div>
@@ -505,7 +481,7 @@
 
     <div class="card">
       <div class="chart-meta">
-        <div class="chart-title" id="chartHeading">策略1_凱皇73.7%優化｜近 15 天・當日盈虧 %</div>
+        <div class="chart-title" id="chartHeading">策略1_凱皇73.7%優化｜近 7 天・當日盈虧 %</div>
         <div id="chartSubInfo">單一策略獨立線性視圖（不與其他策略重疊）</div>
       </div>
       <div class="chart-wrap">
@@ -567,7 +543,7 @@
 
     function buildSampleDataset() {
       const rng = mulberry32(20261205);
-      const end = new Date("2026-12-05T12:00:00");
+      const end = new Date("2026-12-06T12:00:00");
       const dates = [];
       for (let i = 29; i >= 0; i--) {
         const d = new Date(end);
@@ -580,12 +556,12 @@
 
       const data = {
         bot: "機器人一號（幣圈訊號）",
-        updated_at: "2026-12-05 19:35:00",
+        updated_at: "2026-12-06 01:00:00",
         isSample: true,
         strategies: {}
       };
 
-      STRATEGIES.forEach((st, sIdx) => {
+      STRATEGIES.forEach((st) => {
         const original = [];
         const risk_control = [];
         dates.forEach((dateStr, idx) => {
@@ -622,8 +598,8 @@
     const state = {
       strategyId: "S1",
       days: 7,
-      metric: "daily", // "daily" | "cumulative"
-      group: "original", // "original" | "risk_control"
+      metric: "daily",
+      group: "original",
       dataset: buildSampleDataset(),
       jsonUrl: localStorage.getItem("bot1_json_url") || "https://raw.githubusercontent.com/rmpcjo781011-dev/bot1-dashboard/main/bot1_daily_stats.json",
       pollSec: Number(localStorage.getItem("bot1_poll_sec") || "60"),
@@ -643,19 +619,13 @@
       return "flat";
     }
 
-    function getStrategyButtonLabel(st, idx) {
-      if (idx === 0) return "策略1_凱皇73.7%優化";
-      if (idx === 1) return "策略2_夏洛克";
-      return String(idx + 1);
-    }
-
     function renderStrategyPills() {
       const wrap = document.getElementById("strategyPills");
       wrap.innerHTML = "";
-      STRATEGIES.forEach((st, idx) => {
+      STRATEGIES.forEach((st) => {
         const btn = document.createElement("button");
         btn.className = `pill ${state.strategyId === st.id ? "active" : ""}`;
-        btn.textContent = getStrategyButtonLabel(st, idx);
+        btn.textContent = st.name;
         btn.title = st.name;
         btn.onclick = () => {
           state.strategyId = st.id;
@@ -723,11 +693,8 @@
 
       const labels = rows.map(r => r.date.slice(5));
       const values = rows.map(r => state.metric === "daily" ? r.daily_pct : r.cumulative_pct);
-      const latestVal = values.length ? values[values.length - 1] : 0;
-      const defaultStroke = latestVal <= -1 ? "#ef4444" : "#22c55e";
-      const fillColor = latestVal <= -1 ? "rgba(239, 68, 68, 0.14)" : "rgba(34, 197, 94, 0.14)";
-
-      const pointColors = values.map(v => v <= -1 ? "#f87171" : "#4ade80");
+      const unifiedStroke = "#22c55e";
+      const unifiedFill = "rgba(34, 197, 94, 0.14)";
 
       const ctx = document.getElementById("pnlChart").getContext("2d");
       if (chartInstance) {
@@ -742,18 +709,9 @@
             {
               label: `${strategy.short}（${metricLabel}）`,
               data: values,
-              borderColor: defaultStroke,
-              segment: {
-                borderColor: (segCtx) => {
-                  const y0 = segCtx.p0 && typeof segCtx.p0.parsed?.y === "number" ? segCtx.p0.parsed.y : 0;
-                  const y1 = segCtx.p1 && typeof segCtx.p1.parsed?.y === "number" ? segCtx.p1.parsed.y : 0;
-                  if (y0 <= -1 || y1 <= -1) return "#ef4444";
-                  if (y0 >= 0 && y1 >= 0) return "#22c55e";
-                  return y1 <= -1 ? "#ef4444" : "#22c55e";
-                }
-              },
-              backgroundColor: fillColor,
-              pointBackgroundColor: pointColors,
+              borderColor: unifiedStroke,
+              backgroundColor: unifiedFill,
+              pointBackgroundColor: unifiedStroke,
               pointBorderColor: "#0b0f17",
               pointBorderWidth: 1.5,
               pointRadius: state.days <= 15 ? 4.5 : 3,
@@ -825,7 +783,6 @@
       const tbody = document.getElementById("dailyTableBody");
       const reversed = [...rows].reverse();
       tbody.innerHTML = reversed.map(r => {
-        const dCls = colorClass(r.daily_pct);
         const cCls = colorClass(r.cumulative_pct);
         const badgeCls = r.daily_pct >= 0 ? "badge-pos" : "badge-neg";
         return `
