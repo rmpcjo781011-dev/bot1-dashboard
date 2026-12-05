@@ -35,7 +35,7 @@
 
     body {
       margin: 0;
-      padding: env(safe-area-inset-top, 14px) 14px calc(env(safe-area-inset-bottom, 20px) + 24px) 14px;
+      padding: max(env(safe-area-inset-top, 0px), 24px) 12px calc(env(safe-area-inset-bottom, 20px) + 28px) 12px;
       background: radial-gradient(circle at top, #131d31 0%, var(--bg) 58%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
@@ -364,6 +364,60 @@
       padding: 10px 12px;
       line-height: 1.5;
     }
+
+    /* 避免捲動時文字糊掉或貼頂 */
+    .card, .kpi, .live-pill, .btn, .pill, .seg-btn {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    th {
+      position: static !important;
+    }
+
+    /* 左右分欄：左半邊直立式策略選擇，右半邊天數/指標/對照開關 */
+    .split-selector {
+      display: grid;
+      grid-template-columns: minmax(136px, 42%) minmax(0, 58%);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .left-strategies {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .left-strategies .pill {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .right-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .right-controls .seg-group {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .right-controls .seg-btn {
+      flex: 1 1 0;
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -408,23 +462,24 @@
     </div>
 
     <div class="card">
-      <div class="strategy-pills" id="strategyPills"></div>
+      <div class="split-selector">
+        <div class="left-strategies" id="strategyPills"></div>
+        <div class="right-controls">
+          <div class="seg-group" role="group" aria-label="天數區間切換">
+            <button class="seg-btn active" data-days="7">7 天</button>
+            <button class="seg-btn" data-days="15">15 天</button>
+            <button class="seg-btn" data-days="30">30 天</button>
+          </div>
 
-      <div class="controls-row">
-        <div class="seg-group" role="group" aria-label="天數區間切換">
-          <button class="seg-btn" data-days="7">7 天</button>
-          <button class="seg-btn active" data-days="15">15 天</button>
-          <button class="seg-btn" data-days="30">30 天</button>
-        </div>
+          <div class="seg-group" role="group" aria-label="指標模式切換">
+            <button class="seg-btn mode-btn active" data-metric="daily">當日盈虧 %</button>
+            <button class="seg-btn mode-btn" data-metric="cumulative">累計盈虧 %</button>
+          </div>
 
-        <div class="seg-group" role="group" aria-label="指標模式切換">
-          <button class="seg-btn mode-btn active" data-metric="daily">當日盈虧 %</button>
-          <button class="seg-btn mode-btn" data-metric="cumulative">累計盈虧 %</button>
-        </div>
-
-        <div class="seg-group" role="group" aria-label="策略版本對照切換">
-          <button class="seg-btn active" data-group="original">原版</button>
-          <button class="seg-btn" data-group="risk_control">自選風控對照</button>
+          <div class="seg-group" role="group" aria-label="策略版本對照切換">
+            <button class="seg-btn active" data-group="original">原版</button>
+            <button class="seg-btn" data-group="risk_control">自選風控對照</button>
+          </div>
         </div>
       </div>
     </div>
@@ -566,7 +621,7 @@
 
     const state = {
       strategyId: "S1",
-      days: 15,
+      days: 7,
       metric: "daily", // "daily" | "cumulative"
       group: "original", // "original" | "risk_control"
       dataset: buildSampleDataset(),
@@ -588,13 +643,20 @@
       return "flat";
     }
 
+    function getStrategyButtonLabel(st, idx) {
+      if (idx === 0) return "策略1_凱皇73.7%優化";
+      if (idx === 1) return "策略2_夏洛克";
+      return String(idx + 1);
+    }
+
     function renderStrategyPills() {
       const wrap = document.getElementById("strategyPills");
       wrap.innerHTML = "";
-      STRATEGIES.forEach(st => {
+      STRATEGIES.forEach((st, idx) => {
         const btn = document.createElement("button");
         btn.className = `pill ${state.strategyId === st.id ? "active" : ""}`;
-        btn.textContent = st.name;
+        btn.textContent = getStrategyButtonLabel(st, idx);
+        btn.title = st.name;
         btn.onclick = () => {
           state.strategyId = st.id;
           renderStrategyPills();
@@ -662,10 +724,10 @@
       const labels = rows.map(r => r.date.slice(5));
       const values = rows.map(r => state.metric === "daily" ? r.daily_pct : r.cumulative_pct);
       const latestVal = values.length ? values[values.length - 1] : 0;
-      const strokeColor = latestVal >= 0 ? "#22c55e" : "#ef4444";
-      const fillColor = latestVal >= 0 ? "rgba(34, 197, 94, 0.14)" : "rgba(239, 68, 68, 0.14)";
+      const defaultStroke = latestVal <= -1 ? "#ef4444" : "#22c55e";
+      const fillColor = latestVal <= -1 ? "rgba(239, 68, 68, 0.14)" : "rgba(34, 197, 94, 0.14)";
 
-      const pointColors = values.map(v => v >= 0 ? "#4ade80" : "#f87171");
+      const pointColors = values.map(v => v <= -1 ? "#f87171" : "#4ade80");
 
       const ctx = document.getElementById("pnlChart").getContext("2d");
       if (chartInstance) {
@@ -680,7 +742,16 @@
             {
               label: `${strategy.short}（${metricLabel}）`,
               data: values,
-              borderColor: strokeColor,
+              borderColor: defaultStroke,
+              segment: {
+                borderColor: (segCtx) => {
+                  const y0 = segCtx.p0 && typeof segCtx.p0.parsed?.y === "number" ? segCtx.p0.parsed.y : 0;
+                  const y1 = segCtx.p1 && typeof segCtx.p1.parsed?.y === "number" ? segCtx.p1.parsed.y : 0;
+                  if (y0 <= -1 || y1 <= -1) return "#ef4444";
+                  if (y0 >= 0 && y1 >= 0) return "#22c55e";
+                  return y1 <= -1 ? "#ef4444" : "#22c55e";
+                }
+              },
               backgroundColor: fillColor,
               pointBackgroundColor: pointColors,
               pointBorderColor: "#0b0f17",
