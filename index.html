@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="一號策略績效" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>機器人一號｜單一策略線性績效看板</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182134;
+      --border: #25324b;
+      --text: #eef2f7;
+      --muted: #93a3b8;
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.16);
+      --green-line: #22c55e;
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.16);
+      --red-line: #ef4444;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top, 14px) 14px calc(env(safe-area-inset-bottom, 20px) + 24px) 14px;
+      background: radial-gradient(circle at top, #131d31 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-line);
+      box-shadow: 0 0 8px var(--green-line);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: #1f2b42;
+    }
+
+    .btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #7dd3fc;
+    }
+
+    .card {
+      background: rgba(18, 24, 38, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .strategy-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      flex: 0 0 auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: #3a4f75;
+    }
+
+    .pill.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(34, 197, 94, 0.14));
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #06101d;
+    }
+
+    .seg-btn.mode-btn.active {
+      background: #22c55e;
+      color: #05160b;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .kpi .label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .kpi .val {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .pos { color: #4ade80; }
+    .neg { color: #f87171; }
+    .flat { color: var(--text); }
+
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      .chart-wrap {
+        height: 265px;
+      }
+    }
+
+    .chart-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      text-align: right;
+      border-bottom: 1px solid rgba(37, 50, 75, 0.65);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .badge-pos {
+      background: var(--green-soft);
+      color: #4ade80;
+    }
+
+    .badge-neg {
+      background: var(--red-soft);
+      color: #f87171;
+    }
+
+    .drawer {
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .drawer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    .help-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .install-tip {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <h1>📈 機器人一號｜單一策略線性績效</h1>
+        <div class="live-pill">
+          <span class="dot"></span>
+          <span id="statusText">樣本展示模式・更新於 2026-12-05 19:35</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="syncNowBtn" title="立即重新拉取最新數據">🔄 立即同步</button>
+        <button class="btn" id="toggleConfigBtn">⚙️ 即時資料來源</button>
+      </div>
+    </div>
+
+    <div class="card drawer" id="configDrawer">
+      <div style="font-weight:700; font-size:0.95rem;">即時資料連線設定（GitHub Raw / Gist JSON 或本機 JSON）</div>
+      <div class="help-text">
+        目前預設載入機器人一號七大精選策略的 30 天示範資料。當你把公司電腦匯出的 <code>bot1_daily_stats.json</code> 推上 GitHub（或 Gist）後，貼上 JSON 網址即可自動即時更新，並支援自動輪詢與儲存於本機瀏覽器。
+      </div>
+      <div class="drawer-grid">
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">JSON 資料網址（Raw URL）</label>
+          <input type="text" id="jsonUrlInput" placeholder="https://raw.githubusercontent.com/.../bot1_daily_stats.json" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--muted);">自動刷新頻率（秒，0 為手動）</label>
+          <input type="text" id="pollSecInput" value="60" />
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn active" id="saveSourceBtn">💾 套用並連線</button>
+        <button class="btn" id="useSampleBtn">🧪 切回內建樣本</button>
+        <label class="btn" style="cursor:pointer;">
+          📂 匯入本機 JSON
+          <input type="file" id="fileInput" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="strategy-pills" id="strategyPills"></div>
+
+      <div class="controls-row">
+        <div class="seg-group" role="group" aria-label="天數區間切換">
+          <button class="seg-btn" data-days="7">7 天</button>
+          <button class="seg-btn active" data-days="15">15 天</button>
+          <button class="seg-btn" data-days="30">30 天</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="指標模式切換">
+          <button class="seg-btn mode-btn active" data-metric="daily">當日盈虧 %</button>
+          <button class="seg-btn mode-btn" data-metric="cumulative">累計盈虧 %</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="策略版本對照切換">
+          <button class="seg-btn active" data-group="original">原版</button>
+          <button class="seg-btn" data-group="risk_control">自選風控對照</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label" id="kpiTotalLabel">區間累計盈虧</div>
+        <div class="val" id="kpiTotalVal">--</div>
+      </div>
+      <div class="kpi">
+        <div class="label" id="kpiAvgLabel">日均盈虧</div>
+        <div class="val" id="kpiAvgVal">--</div>
+      </div>
+      <div class="kpi">
+        <div class="label">正收益天數 / 勝率</div>
+        <div class="val" id="kpiWinVal">--</div>
+      </div>
+      <div class="kpi">
+        <div class="label" id="kpiExtremeLabel">單日最佳 / 最差</div>
+        <div class="val" id="kpiExtremeVal">--</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chart-meta">
+        <div class="chart-title" id="chartHeading">策略1_凱皇73.7%優化｜近 15 天・當日盈虧 %</div>
+        <div id="chartSubInfo">單一策略獨立線性視圖（不與其他策略重疊）</div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="pnlChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700; font-size:0.95rem; margin-bottom:8px;" id="tableHeading">每日盈虧明細（%）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>當日盈虧 %</th>
+              <th>區間累計 %</th>
+              <th>成交筆數</th>
+              <th>當日勝率</th>
+            </tr>
+          </thead>
+          <tbody id="dailyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="install-tip">
+      📱 <strong>加到 iPhone 14 主畫面：</strong>在 Safari 開啟本頁後，點選下方「<strong>分享</strong>」圖示 → 選擇「<strong>加入主畫面</strong>」，即可建立獨立 App 圖示，一鍵開啟查看機器人一號單一策略即時線性圖。
+    </div>
+  </div>
+
+  <script>
+    const STRATEGIES = [
+      { id: "S1", name: "策略1_凱皇73.7%優化", short: "S1 凱皇優化", base: 1.65, vol: 2.3 },
+      { id: "S2", name: "策略2_夏洛克", short: "S2 夏洛克", base: 1.35, vol: 2.7 },
+      { id: "S3", name: "策略3_U哥", short: "S3 U哥", base: -0.75, vol: 3.6 },
+      { id: "S4", name: "策略4_King", short: "S4 King", base: 1.85, vol: 3.0 },
+      { id: "S5", name: "策略5_凱皇原版", short: "S5 凱皇原版", base: 2.35, vol: 3.4 },
+      { id: "S6", name: "策略6_量價共振", short: "S6 量價共振", base: 1.50, vol: 2.5 },
+      { id: "S7", name: "策略7_TG守門員", short: "S7 TG守門員", base: 0.95, vol: 1.8 }
+    ];
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function gaussian(rng) {
+      let u = 0, v = 0;
+      while (u === 0) u = rng();
+      while (v === 0) v = rng();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function buildSampleDataset() {
+      const rng = mulberry32(20261205);
+      const end = new Date("2026-12-05T12:00:00");
+      const dates = [];
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(end);
+        d.setDate(end.getDate() - i);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        dates.push(`${yyyy}-${mm}-${dd}`);
+      }
+
+      const data = {
+        bot: "機器人一號（幣圈訊號）",
+        updated_at: "2026-12-05 19:35:00",
+        isSample: true,
+        strategies: {}
+      };
+
+      STRATEGIES.forEach((st, sIdx) => {
+        const original = [];
+        const risk_control = [];
+        dates.forEach((dateStr, idx) => {
+          let rawOrig = st.base + gaussian(rng) * st.vol;
+          if (st.id === "S3" && idx === 28) rawOrig = -6.4;
+          if (st.id === "S5" && idx === 29) rawOrig = 4.2;
+          const origPct = Number(rawOrig.toFixed(2));
+          const origTrades = Math.floor(rng() * 14) + 4;
+          const origWin = Number(Math.min(85, Math.max(28, 54 + origPct * 3.1 + gaussian(rng) * 4)).toFixed(1));
+
+          let rawRisk = origPct < -2.4
+            ? Math.max(origPct * 0.52, -2.3) + rng() * 0.5
+            : origPct * 0.89 + gaussian(rng) * 0.35;
+          const riskPct = Number(rawRisk.toFixed(2));
+          const riskTrades = Math.max(2, origTrades - Math.floor(rng() * 3));
+          const riskWin = Number(Math.min(88, Math.max(35, origWin + 3.6 + gaussian(rng) * 2.5)).toFixed(1));
+
+          original.push({ date: dateStr, daily_pct: origPct, trades: origTrades, win_rate: origWin });
+          risk_control.push({ date: dateStr, daily_pct: riskPct, trades: riskTrades, win_rate: riskWin });
+        });
+
+        data.strategies[st.id] = {
+          id: st.id,
+          name: st.name,
+          short: st.short,
+          original,
+          risk_control
+        };
+      });
+
+      return data;
+    }
+
+    const state = {
+      strategyId: "S1",
+      days: 15,
+      metric: "daily", // "daily" | "cumulative"
+      group: "original", // "original" | "risk_control"
+      dataset: buildSampleDataset(),
+      jsonUrl: localStorage.getItem("bot1_json_url") || "https://raw.githubusercontent.com/rmpcj781011-dev/bot1-dashboard/main/bot1_daily_stats.json",
+      pollSec: Number(localStorage.getItem("bot1_poll_sec") || "60"),
+      pollTimer: null
+    };
+
+    let chartInstance = null;
+
+    function fmtPct(num) {
+      const sign = num > 0 ? "+" : "";
+      return `${sign}${num.toFixed(2)}%`;
+    }
+
+    function colorClass(num) {
+      if (num > 0.0001) return "pos";
+      if (num < -0.0001) return "neg";
+      return "flat";
+    }
+
+    function renderStrategyPills() {
+      const wrap = document.getElementById("strategyPills");
+      wrap.innerHTML = "";
+      STRATEGIES.forEach(st => {
+        const btn = document.createElement("button");
+        btn.className = `pill ${state.strategyId === st.id ? "active" : ""}`;
+        btn.textContent = st.name;
+        btn.onclick = () => {
+          state.strategyId = st.id;
+          renderStrategyPills();
+          renderAll();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function getSlicedSeries() {
+      const stObj = state.dataset.strategies[state.strategyId] || state.dataset.strategies["S1"];
+      const fullArr = stObj[state.group] || stObj.original || [];
+      const sliced = fullArr.slice(-state.days);
+      let running = 0;
+      return {
+        strategy: stObj,
+        rows: sliced.map(item => {
+          const dPct = Number(item.daily_pct || 0);
+          running = Number((running + dPct).toFixed(2));
+          return {
+            date: item.date,
+            daily_pct: dPct,
+            cumulative_pct: running,
+            trades: item.trades ?? "-",
+            win_rate: item.win_rate ?? "-"
+          };
+        })
+      };
+    }
+
+    function renderKPIs(strategy, rows) {
+      const totalCum = rows.length ? rows[rows.length - 1].cumulative_pct : 0;
+      const avgDaily = rows.length ? rows.reduce((acc, r) => acc + r.daily_pct, 0) / rows.length : 0;
+      const posDays = rows.filter(r => r.daily_pct > 0).length;
+      const dayWinPct = rows.length ? ((posDays / rows.length) * 100).toFixed(0) : "0";
+
+      const dailyVals = rows.map(r => r.daily_pct);
+      const maxVal = dailyVals.length ? Math.max(...dailyVals) : 0;
+      const minVal = dailyVals.length ? Math.min(...dailyVals) : 0;
+
+      const totalEl = document.getElementById("kpiTotalVal");
+      totalEl.textContent = fmtPct(totalCum);
+      totalEl.className = `val ${colorClass(totalCum)}`;
+      document.getElementById("kpiTotalLabel").textContent = `近 ${state.days} 天累計盈虧`;
+
+      const avgEl = document.getElementById("kpiAvgVal");
+      avgEl.textContent = fmtPct(avgDaily);
+      avgEl.className = `val ${colorClass(avgDaily)}`;
+      document.getElementById("kpiAvgLabel").textContent = `近 ${state.days} 天日均盈虧`;
+
+      const winEl = document.getElementById("kpiWinVal");
+      winEl.textContent = `${posDays}/${rows.length} 天 (${dayWinPct}%)`;
+      winEl.className = "val flat";
+
+      const extEl = document.getElementById("kpiExtremeVal");
+      extEl.innerHTML = `<span class="pos">${fmtPct(maxVal)}</span> / <span class="neg">${fmtPct(minVal)}</span>`;
+    }
+
+    function renderChart(strategy, rows) {
+      const metricLabel = state.metric === "daily" ? "當日盈虧 %" : "累計盈虧 %";
+      const groupLabel = state.group === "original" ? "原版" : "自選風控對照";
+      document.getElementById("chartHeading").textContent =
+        `${strategy.name}｜近 ${state.days} 天・${metricLabel}（${groupLabel}）`;
+
+      const labels = rows.map(r => r.date.slice(5));
+      const values = rows.map(r => state.metric === "daily" ? r.daily_pct : r.cumulative_pct);
+      const latestVal = values.length ? values[values.length - 1] : 0;
+      const strokeColor = latestVal >= 0 ? "#22c55e" : "#ef4444";
+      const fillColor = latestVal >= 0 ? "rgba(34, 197, 94, 0.14)" : "rgba(239, 68, 68, 0.14)";
+
+      const pointColors = values.map(v => v >= 0 ? "#4ade80" : "#f87171");
+
+      const ctx = document.getElementById("pnlChart").getContext("2d");
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: `${strategy.short}（${metricLabel}）`,
+              data: values,
+              borderColor: strokeColor,
+              backgroundColor: fillColor,
+              pointBackgroundColor: pointColors,
+              pointBorderColor: "#0b0f17",
+              pointBorderWidth: 1.5,
+              pointRadius: state.days <= 15 ? 4.5 : 3,
+              pointHoverRadius: 7,
+              borderWidth: 2.6,
+              tension: 0.25,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: "index",
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              display: true,
+              labels: {
+                color: "#cbd5e1",
+                font: { size: 12, weight: "600" }
+              }
+            },
+            tooltip: {
+              backgroundColor: "#0f172a",
+              borderColor: "#334155",
+              borderWidth: 1,
+              titleColor: "#f8fafc",
+              bodyColor: "#e2e8f0",
+              padding: 10,
+              callbacks: {
+                label: (context) => {
+                  const idx = context.dataIndex;
+                  const r = rows[idx];
+                  const val = Number(context.parsed.y || 0);
+                  return [
+                    `${metricLabel}：${fmtPct(val)}`,
+                    `當日盈虧：${fmtPct(r.daily_pct)}｜累計：${fmtPct(r.cumulative_pct)}`,
+                    `成交：${r.trades} 筆｜勝率：${r.win_rate}%`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: "#94a3b8", maxRotation: 0, autoSkip: true, maxTicksLimit: 10 },
+              grid: { color: "rgba(148, 163, 184, 0.08)" }
+            },
+            y: {
+              ticks: {
+                color: "#94a3b8",
+                callback: (v) => `${v > 0 ? "+" : ""}${v}%`
+              },
+              grid: {
+                color: (ctx) => ctx.tick && ctx.tick.value === 0
+                  ? "rgba(226, 232, 240, 0.35)"
+                  : "rgba(148, 163, 184, 0.1)"
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderTable(strategy, rows) {
+      const tbody = document.getElementById("dailyTableBody");
+      const reversed = [...rows].reverse();
+      tbody.innerHTML = reversed.map(r => {
+        const dCls = colorClass(r.daily_pct);
+        const cCls = colorClass(r.cumulative_pct);
+        const badgeCls = r.daily_pct >= 0 ? "badge-pos" : "badge-neg";
+        return `
+          <tr>
+            <td>${r.date}</td>
+            <td><span class="badge ${badgeCls}">${fmtPct(r.daily_pct)}</span></td>
+            <td class="${cCls}" style="font-weight:700;">${fmtPct(r.cumulative_pct)}</td>
+            <td>${r.trades}</td>
+            <td>${r.win_rate}%</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function updateStatusPill() {
+      const el = document.getElementById("statusText");
+      const prefix = state.dataset.isSample ? "樣本展示模式" : "即時連線模式";
+      const ts = state.dataset.updated_at || new Date().toLocaleString("zh-TW", { hour12: false });
+      el.textContent = `${prefix}・更新於 ${ts}`;
+    }
+
+    function renderAll() {
+      const { strategy, rows } = getSlicedSeries();
+      renderKPIs(strategy, rows);
+      renderChart(strategy, rows);
+      renderTable(strategy, rows);
+      updateStatusPill();
+    }
+
+    async function fetchRemoteData() {
+      if (!state.jsonUrl) {
+        renderAll();
+        return;
+      }
+      try {
+        const sep = state.jsonUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${state.jsonUrl}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (!json || !json.strategies) throw new Error("JSON 格式缺少 strategies 欄位");
+        state.dataset = { ...json, isSample: false };
+        renderAll();
+      } catch (err) {
+        console.warn("即時資料拉取失敗，維持現有資料：", err);
+        renderAll();
+      }
+    }
+
+    function setupPolling() {
+      if (state.pollTimer) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+      }
+      if (state.jsonUrl && state.pollSec > 0) {
+        state.pollTimer = setInterval(fetchRemoteData, state.pollSec * 1000);
+      }
+    }
+
+    document.querySelectorAll('[data-days]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-days]').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.days = Number(btn.dataset.days);
+        renderAll();
+      };
+    });
+
+    document.querySelectorAll('[data-metric]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-metric]').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.metric = btn.dataset.metric;
+        renderAll();
+      };
+    });
+
+    document.querySelectorAll('[data-group]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-group]').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.group = btn.dataset.group;
+        renderAll();
+      };
+    });
+
+    document.getElementById("toggleConfigBtn").onclick = () => {
+      document.getElementById("configDrawer").classList.toggle("open");
+    };
+
+    document.getElementById("saveSourceBtn").onclick = () => {
+      state.jsonUrl = document.getElementById("jsonUrlInput").value.trim();
+      const sec = parseInt(document.getElementById("pollSecInput").value.trim(), 10);
+      state.pollSec = Number.isFinite(sec) && sec >= 0 ? sec : 60;
+      localStorage.setItem("bot1_json_url", state.jsonUrl);
+      localStorage.setItem("bot1_poll_sec", String(state.pollSec));
+      setupPolling();
+      fetchRemoteData();
+    };
+
+    document.getElementById("useSampleBtn").onclick = () => {
+      state.jsonUrl = "";
+      localStorage.removeItem("bot1_json_url");
+      document.getElementById("jsonUrlInput").value = "";
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      state.dataset = buildSampleDataset();
+      renderAll();
+    };
+
+    document.getElementById("syncNowBtn").onclick = () => {
+      if (state.jsonUrl) {
+        fetchRemoteData();
+      } else {
+        state.dataset = buildSampleDataset();
+        renderAll();
+      }
+    };
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.strategies) {
+            state.dataset = { ...parsed, isSample: false };
+            renderAll();
+          } else {
+            alert("JSON 檔案格式需包含 strategies 欄位。");
+          }
+        } catch (err) {
+          alert("無法解析 JSON 檔案：" + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("jsonUrlInput").value = state.jsonUrl;
+    document.getElementById("pollSecInput").value = String(state.pollSec);
+
+    renderStrategyPills();
+    renderAll();
+    if (state.jsonUrl) {
+      setupPolling();
+      fetchRemoteData();
+    }
+  </script>
+</body>
+</html>
