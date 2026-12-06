@@ -462,6 +462,11 @@
             <button class="seg-btn active" data-group="original">原版</button>
             <button class="seg-btn" data-group="risk_control">自選風控對照</button>
           </div>
+
+          <div id="todayPnlBox" style="background:var(--bg); border:1px solid var(--border); border-radius:11px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:700;">
+            <span style="color:var(--muted);">今日盈虧</span>
+            <span id="todayPnlVal" class="flat">--</span>
+          </div>
         </div>
       </div>
     </div>
@@ -669,6 +674,16 @@
     }
 
     function renderKPIs(strategy, rows) {
+      const fullArr = strategy[state.group] || strategy.original || [];
+      const latestItem = fullArr.length ? fullArr[fullArr.length - 1] : null;
+      const todayPct = latestItem ? Number(latestItem.daily_pct || 0) : 0;
+      const todayEl = document.getElementById("todayPnlVal");
+      if (todayEl) {
+        const light = todayPct > 0.0001 ? "🟢 " : (todayPct < -0.0001 ? "🔴 " : "⚪ ");
+        todayEl.textContent = `${light}${fmtPct(todayPct)}`;
+        todayEl.className = colorClass(todayPct);
+      }
+
       const totalCum = rows.length ? rows[rows.length - 1].cumulative_pct : 0;
       const avgDaily = rows.length ? rows.reduce((acc, r) => acc + r.daily_pct, 0) / rows.length : 0;
       const posDays = rows.filter(r => r.daily_pct > 0).length;
@@ -706,10 +721,13 @@
       document.getElementById("chartHeading").textContent =
         `${lightIcon} ${strategy.name}｜近 ${state.days} 天・${metricLabel}（${groupLabel}）`;
 
+      const isDailyBar = state.metric === "daily";
       const labels = rows.map(r => r.date.slice(5));
-      const values = rows.map(r => state.metric === "daily" ? r.daily_pct : r.cumulative_pct);
+      const values = rows.map(r => isDailyBar ? r.daily_pct : r.cumulative_pct);
       const unifiedStroke = "#22c55e";
       const unifiedFill = "rgba(34, 197, 94, 0.14)";
+      const barColors = values.map(v => v >= 0 ? "rgba(34, 197, 94, 0.78)" : "rgba(239, 68, 68, 0.78)");
+      const barBorders = values.map(v => v >= 0 ? "#22c55e" : "#ef4444");
 
       const ctx = document.getElementById("pnlChart").getContext("2d");
       if (chartInstance) {
@@ -717,24 +735,34 @@
       }
 
       chartInstance = new Chart(ctx, {
-        type: "line",
+        type: isDailyBar ? "bar" : "line",
         data: {
           labels,
           datasets: [
-            {
-              label: `${strategy.short}（${metricLabel}）`,
-              data: values,
-              borderColor: unifiedStroke,
-              backgroundColor: unifiedFill,
-              pointBackgroundColor: unifiedStroke,
-              pointBorderColor: "#0b0f17",
-              pointBorderWidth: 1.5,
-              pointRadius: state.days <= 15 ? 4.5 : 3,
-              pointHoverRadius: 7,
-              borderWidth: 2.6,
-              tension: 0.25,
-              fill: true
-            }
+            isDailyBar
+              ? {
+                  label: `${strategy.short}（${metricLabel}）`,
+                  data: values,
+                  backgroundColor: barColors,
+                  borderColor: barBorders,
+                  borderWidth: 1.5,
+                  borderRadius: 6,
+                  maxBarThickness: 36
+                }
+              : {
+                  label: `${strategy.short}（${metricLabel}）`,
+                  data: values,
+                  borderColor: unifiedStroke,
+                  backgroundColor: unifiedFill,
+                  pointBackgroundColor: unifiedStroke,
+                  pointBorderColor: "#0b0f17",
+                  pointBorderWidth: 1.5,
+                  pointRadius: state.days <= 15 ? 4.5 : 3,
+                  pointHoverRadius: 7,
+                  borderWidth: 2.6,
+                  tension: 0.25,
+                  fill: true
+                }
           ]
         },
         options: {
