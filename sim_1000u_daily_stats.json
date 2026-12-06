@@ -1,6 +1,6 @@
 {
   "bot": "模擬倉位機（每策略獨立1000U・5x逐倉・每單5U）",
-  "updated_at": "2026-12-06 09:45:11",
+  "updated_at": "2026-12-06 09:46:50",
   "source_file": "sim_1000u_trades_log.csv",
   "capital_per_strategy": 1000.0,
   "strategies": {
@@ -643,10 +643,10 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": 0.02,
-          "pnl_usdt": 0.19,
-          "trades": 2,
-          "win_rate": 50.0
+          "daily_pct": -0.05,
+          "pnl_usdt": -0.45,
+          "trades": 3,
+          "win_rate": 33.3
         }
       ],
       "risk_control": [
@@ -855,10 +855,10 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": 0.02,
-          "pnl_usdt": 0.19,
-          "trades": 2,
-          "win_rate": 50.0
+          "daily_pct": -0.05,
+          "pnl_usdt": -0.45,
+          "trades": 3,
+          "win_rate": 33.3
         }
       ]
     },
@@ -1930,10 +1930,10 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": 0.34,
-          "pnl_usdt": 3.35,
-          "trades": 14,
-          "win_rate": 57.1
+          "daily_pct": 0.41,
+          "pnl_usdt": 4.09,
+          "trades": 15,
+          "win_rate": 60.0
         }
       ],
       "risk_control": [
@@ -2142,10 +2142,10 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": 0.34,
-          "pnl_usdt": 3.35,
-          "trades": 14,
-          "win_rate": 57.1
+          "daily_pct": 0.41,
+          "pnl_usdt": 4.09,
+          "trades": 15,
+          "win_rate": 60.0
         }
       ]
     },
