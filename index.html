@@ -403,7 +403,7 @@
         <h1>📈 機器人一號｜單一策略線性績效</h1>
         <div class="live-pill">
           <span class="dot"></span>
-          <span id="statusText">樣本展示模式・更新於 2026-12-06 01:00</span>
+          <span id="statusText">資料載入中…</span>
         </div>
       </div>
       <div class="actions">
@@ -531,8 +531,14 @@
       { id: "S4", name: "策略4_King", short: "S4 King", base: 1.85, vol: 3.0 },
       { id: "S5", name: "策略5_凱皇原版", short: "S5 凱皇原版", base: 2.35, vol: 3.4 },
       { id: "S6", name: "策略6_量價共振", short: "S6 量價共振", base: 1.50, vol: 2.5 },
-      { id: "S7", name: "策略7_TG守門員", short: "S7 TG守門員", base: 0.95, vol: 1.8 }
+      { id: "S7", name: "策略7_TG守門員", short: "S7 TG守門員", base: 0.95, vol: 1.8 },
+      { id: "S8", name: "策略8_King趨勢優化", short: "S8 King趨勢", base: 1.2, vol: 2.0 }
     ];
+
+    // 空資料集：連線前 / 連線失敗時使用，不再用亂數假資料冒充真實績效
+    function emptyDataset(mode) {
+      return { strategies: {}, isSample: false, isEmpty: true, mode: mode || "bot1", updated_at: "" };
+    }
 
     function mulberry32(seed) {
       let a = seed >>> 0;
@@ -615,8 +621,10 @@
       days: 7,
       metric: "daily",
       group: "original",
-      dataset: buildSampleDataset(),
-      jsonUrl: localStorage.getItem("bot1_json_url") || BOT1_DEFAULT_URL,
+      dataset: emptyDataset("bot1"),
+      lastError: "",
+      lastOkAt: "",
+      jsonUrl: localStorage.getItem("bot1_json_url") ?? BOT1_DEFAULT_URL,
       simUrl: localStorage.getItem("sim_json_url") || SIM_DEFAULT_URL,
       pollSec: Number(localStorage.getItem("bot1_poll_sec") || "60"),
       pollTimer: null
@@ -653,7 +661,10 @@
     }
 
     function getSlicedSeries() {
-      const stObj = state.dataset.strategies[state.strategyId] || state.dataset.strategies["S1"];
+      const meta = STRATEGIES.find(s => s.id === state.strategyId) || STRATEGIES[0];
+      // 找不到這個策略就顯示空白（舊版會默默改顯示 S1 的數字，容易誤會）
+      const stObj = (state.dataset.strategies || {})[state.strategyId]
+        || { id: meta.id, name: `${meta.name}（尚無資料）`, short: meta.short, original: [], risk_control: [] };
       const fullArr = stObj[state.group] || stObj.original || [];
       const sliced = fullArr.slice(-state.days);
       let running = 0;
@@ -842,9 +853,18 @@
 
     function updateStatusPill() {
       const el = document.getElementById("statusText");
-      const prefix = state.dataset.isSample ? "樣本展示模式" : "即時連線模式";
-      const ts = state.dataset.updated_at || new Date().toLocaleString("zh-TW", { hour12: false });
-      el.textContent = `${prefix}・更新於 ${ts}`;
+      const ds = state.dataset;
+      if (ds.isSample) {
+        el.textContent = "⚠️ 樣本展示模式（亂數假資料，不是真實績效）";
+      } else if (state.lastError) {
+        el.textContent = ds.isEmpty
+          ? `⚠️ 連線失敗（${state.lastError}）・目前沒有資料`
+          : `⚠️ 連線失敗（${state.lastError}）・顯示 ${state.lastOkAt} 成功抓到的資料（資料時間 ${ds.updated_at || "-"}）`;
+      } else if (ds.isEmpty) {
+        el.textContent = "資料載入中…";
+      } else {
+        el.textContent = `即時連線模式・資料更新於 ${ds.updated_at || "-"}`;
+      }
     }
 
     function renderAll() {
@@ -858,6 +878,8 @@
     async function fetchRemoteData() {
       const targetUrl = state.botMode === "sim" ? state.simUrl : state.jsonUrl;
       if (!targetUrl) {
+        state.lastError = "尚未設定資料網址";
+        state.dataset = emptyDataset(state.botMode);
         renderAll();
         return;
       }
@@ -867,10 +889,17 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (!json || !json.strategies) throw new Error("JSON 格式缺少 strategies 欄位");
-        state.dataset = { ...json, isSample: false };
+        state.dataset = { ...json, isSample: false, isEmpty: false, mode: state.botMode };
+        state.lastError = "";
+        state.lastOkAt = new Date().toLocaleTimeString("zh-TW", { hour12: false });
         renderAll();
       } catch (err) {
-        console.warn("即時資料拉取失敗，維持現有資料：", err);
+        console.warn("即時資料拉取失敗：", err);
+        state.lastError = String((err && err.message) || err);
+        // 切換到另一個機器人卻抓不到資料時，不要繼續顯示上一個機器人的數字
+        if (state.dataset.mode !== state.botMode || state.dataset.isSample) {
+          state.dataset = emptyDataset(state.botMode);
+        }
         renderAll();
       }
     }
@@ -981,6 +1010,9 @@
     document.getElementById("jsonUrlInput").value = state.jsonUrl;
     document.getElementById("pollSecInput").value = String(state.pollSec);
 
+    if (!state.jsonUrl) {
+      state.dataset = buildSampleDataset();  // 使用者自己按過「樣本模式」才會用假資料
+    }
     renderStrategyPills();
     renderAll();
     if (state.jsonUrl) {
