@@ -438,6 +438,12 @@
     </div>
 
     <div class="card">
+      <div style="margin-bottom:10px;">
+        <div class="seg-group" style="display:flex; width:100%;" role="group" aria-label="機器人來源切換">
+          <button class="seg-btn active" data-bot="bot1" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🤖 機器人一號（策略績效）</button>
+          <button class="seg-btn" data-bot="sim" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🧪 模擬倉位機（各1000U・5x逐倉）</button>
+        </div>
+      </div>
       <div class="split-selector">
         <div class="left-strategies" id="strategyPills"></div>
         <div class="right-controls">
@@ -595,13 +601,18 @@
       return data;
     }
 
+    const BOT1_DEFAULT_URL = "https://raw.githubusercontent.com/rmpcjo781011-dev/bot1-dashboard/main/bot1_daily_stats.json";
+    const SIM_DEFAULT_URL = "https://raw.githubusercontent.com/rmpcjo781011-dev/bot1-dashboard/main/sim_1000u_daily_stats.json";
+
     const state = {
+      botMode: "bot1",
       strategyId: "S1",
       days: 7,
       metric: "daily",
       group: "original",
       dataset: buildSampleDataset(),
-      jsonUrl: localStorage.getItem("bot1_json_url") || "https://raw.githubusercontent.com/rmpcjo781011-dev/bot1-dashboard/main/bot1_daily_stats.json",
+      jsonUrl: localStorage.getItem("bot1_json_url") || BOT1_DEFAULT_URL,
+      simUrl: localStorage.getItem("sim_json_url") || SIM_DEFAULT_URL,
       pollSec: Number(localStorage.getItem("bot1_poll_sec") || "60"),
       pollTimer: null
     };
@@ -687,9 +698,13 @@
 
     function renderChart(strategy, rows) {
       const metricLabel = state.metric === "daily" ? "當日盈虧 %" : "累計盈虧 %";
-      const groupLabel = state.group === "original" ? "原版" : "自選風控對照";
+      const groupLabel = state.botMode === "sim"
+        ? "模擬各1000U・5x逐倉"
+        : (state.group === "original" ? "原版" : "自選風控對照");
+      const totalCumNow = rows.length ? rows[rows.length - 1].cumulative_pct : 0;
+      const lightIcon = totalCumNow > 0 ? "🟢" : (totalCumNow < 0 ? "🔴" : "⚪");
       document.getElementById("chartHeading").textContent =
-        `${strategy.name}｜近 ${state.days} 天・${metricLabel}（${groupLabel}）`;
+        `${lightIcon} ${strategy.name}｜近 ${state.days} 天・${metricLabel}（${groupLabel}）`;
 
       const labels = rows.map(r => r.date.slice(5));
       const values = rows.map(r => state.metric === "daily" ? r.daily_pct : r.cumulative_pct);
@@ -813,13 +828,14 @@
     }
 
     async function fetchRemoteData() {
-      if (!state.jsonUrl) {
+      const targetUrl = state.botMode === "sim" ? state.simUrl : state.jsonUrl;
+      if (!targetUrl) {
         renderAll();
         return;
       }
       try {
-        const sep = state.jsonUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${state.jsonUrl}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        const sep = targetUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${targetUrl}${sep}_t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (!json || !json.strategies) throw new Error("JSON 格式缺少 strategies 欄位");
@@ -840,6 +856,20 @@
         state.pollTimer = setInterval(fetchRemoteData, state.pollSec * 1000);
       }
     }
+
+    document.querySelectorAll('[data-bot]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-bot]').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.botMode = btn.dataset.bot;
+        const groupGroup = document.querySelector('[aria-label="策略版本對照切換"]');
+        if (groupGroup) {
+          groupGroup.style.opacity = state.botMode === "sim" ? "0.45" : "1";
+          groupGroup.style.pointerEvents = state.botMode === "sim" ? "none" : "auto";
+        }
+        fetchRemoteData();
+      };
+    });
 
     document.querySelectorAll('[data-days]').forEach(btn => {
       btn.onclick = () => {
