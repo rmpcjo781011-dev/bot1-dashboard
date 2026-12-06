@@ -1,6 +1,6 @@
 {
   "bot": "模擬倉位機（每策略獨立1000U・5x逐倉・每單5U）",
-  "updated_at": "2026-12-06 14:30:19",
+  "updated_at": "2026-12-06 14:30:21",
   "source_file": "sim_1000u_trades_log.csv",
   "capital_per_strategy": 1000.0,
   "strategies": {
@@ -643,10 +643,10 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": 0.05,
-          "pnl_usdt": 0.55,
-          "trades": 49,
-          "win_rate": 40.8
+          "daily_pct": -0.02,
+          "pnl_usdt": -0.15,
+          "trades": 48,
+          "win_rate": 39.6
         }
       ],
       "risk_control": [
@@ -855,10 +855,10 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": 0.05,
-          "pnl_usdt": 0.55,
-          "trades": 49,
-          "win_rate": 40.8
+          "daily_pct": -0.02,
+          "pnl_usdt": -0.15,
+          "trades": 48,
+          "win_rate": 39.6
         }
       ]
     },
@@ -1073,7 +1073,7 @@
         {
           "date": "2026-12-06",
           "daily_pct": -0.35,
-          "pnl_usdt": -3.54,
+          "pnl_usdt": -3.51,
           "trades": 28,
           "win_rate": 35.7
         }
@@ -1285,7 +1285,7 @@
         {
           "date": "2026-12-06",
           "daily_pct": -0.35,
-          "pnl_usdt": -3.54,
+          "pnl_usdt": -3.51,
           "trades": 28,
           "win_rate": 35.7
         }
@@ -1501,8 +1501,8 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": -1.33,
-          "pnl_usdt": -13.34,
+          "daily_pct": -1.4,
+          "pnl_usdt": -13.96,
           "trades": 49,
           "win_rate": 24.5
         }
@@ -1713,8 +1713,8 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": -1.33,
-          "pnl_usdt": -13.34,
+          "daily_pct": -1.4,
+          "pnl_usdt": -13.96,
           "trades": 49,
           "win_rate": 24.5
         }
@@ -1930,8 +1930,8 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": -1.83,
-          "pnl_usdt": -18.26,
+          "daily_pct": -1.99,
+          "pnl_usdt": -19.87,
           "trades": 170,
           "win_rate": 38.8
         }
@@ -2142,8 +2142,8 @@
         },
         {
           "date": "2026-12-06",
-          "daily_pct": -1.83,
-          "pnl_usdt": -18.26,
+          "daily_pct": -1.99,
+          "pnl_usdt": -19.87,
           "trades": 170,
           "win_rate": 38.8
         }
