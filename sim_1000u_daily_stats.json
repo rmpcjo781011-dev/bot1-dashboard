@@ -1,6 +1,6 @@
 {
   "bot": "模擬倉位機（每策略獨立1000U・5x逐倉・每單5U）",
-  "updated_at": "2026-12-07 01:51:12",
+  "updated_at": "2026-12-07 01:56:14",
   "source_file": "sim_1000u_trades_log.csv",
   "capital_per_strategy": 1000.0,
   "strategies": {
@@ -1501,10 +1501,10 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": 0.15,
-          "pnl_usdt": 1.49,
-          "trades": 17,
-          "win_rate": 47.1
+          "daily_pct": 0.1,
+          "pnl_usdt": 0.99,
+          "trades": 18,
+          "win_rate": 44.4
         }
       ],
       "risk_control": [
@@ -1713,10 +1713,10 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": 0.15,
-          "pnl_usdt": 1.49,
-          "trades": 17,
-          "win_rate": 47.1
+          "daily_pct": 0.1,
+          "pnl_usdt": 0.99,
+          "trades": 18,
+          "win_rate": 44.4
         }
       ]
     },
