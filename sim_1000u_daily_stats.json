@@ -1,6 +1,6 @@
 {
   "bot": "模擬倉位機（每策略獨立1000U・5x逐倉・每單5U）",
-  "updated_at": "2026-12-07 07:02:58",
+  "updated_at": "2026-12-07 07:08:00",
   "source_file": "sim_1000u_trades_log.csv",
   "capital_per_strategy": 1000.0,
   "strategies": {
@@ -214,10 +214,10 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": 0.1,
-          "pnl_usdt": 1.0,
-          "trades": 34,
-          "win_rate": 47.1
+          "daily_pct": 0.05,
+          "pnl_usdt": 0.5,
+          "trades": 35,
+          "win_rate": 45.7
         }
       ],
       "risk_control": [
@@ -426,10 +426,10 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": 0.1,
-          "pnl_usdt": 1.0,
-          "trades": 34,
-          "win_rate": 47.1
+          "daily_pct": 0.05,
+          "pnl_usdt": 0.5,
+          "trades": 35,
+          "win_rate": 45.7
         }
       ]
     },
@@ -1501,9 +1501,9 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": -0.3,
-          "pnl_usdt": -3.01,
-          "trades": 36,
+          "daily_pct": -0.32,
+          "pnl_usdt": -3.23,
+          "trades": 39,
           "win_rate": 33.3
         }
       ],
@@ -1713,9 +1713,9 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": -0.3,
-          "pnl_usdt": -3.01,
-          "trades": 36,
+          "daily_pct": -0.32,
+          "pnl_usdt": -3.23,
+          "trades": 39,
           "win_rate": 33.3
         }
       ]
@@ -1930,9 +1930,9 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": -0.05,
-          "pnl_usdt": -0.51,
-          "trades": 154,
+          "daily_pct": -0.04,
+          "pnl_usdt": -0.39,
+          "trades": 156,
           "win_rate": 44.2
         }
       ],
@@ -2142,9 +2142,9 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": -0.05,
-          "pnl_usdt": -0.51,
-          "trades": 154,
+          "daily_pct": -0.04,
+          "pnl_usdt": -0.39,
+          "trades": 156,
           "win_rate": 44.2
         }
       ]
@@ -2359,10 +2359,10 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": -0.31,
-          "pnl_usdt": -3.11,
-          "trades": 40,
-          "win_rate": 37.5
+          "daily_pct": -0.25,
+          "pnl_usdt": -2.48,
+          "trades": 41,
+          "win_rate": 39.0
         }
       ],
       "risk_control": [
@@ -2571,10 +2571,10 @@
         },
         {
           "date": "2026-12-07",
-          "daily_pct": -0.31,
-          "pnl_usdt": -3.11,
-          "trades": 40,
-          "win_rate": 37.5
+          "daily_pct": -0.25,
+          "pnl_usdt": -2.48,
+          "trades": 41,
+          "win_rate": 39.0
         }
       ]
     },
