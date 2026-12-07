@@ -441,7 +441,13 @@
       <div style="margin-bottom:10px;">
         <div class="seg-group" style="display:flex; width:100%;" role="group" aria-label="機器人來源切換">
           <button class="seg-btn active" data-bot="bot1" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🤖 機器人一號（策略績效）</button>
-          <button class="seg-btn" data-bot="sim" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🧪 模擬倉位機（各1000U・5x逐倉）</button>
+          <button class="seg-btn" data-bot="sim" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🧪 模擬倉位機（四種倉位）</button>
+        </div>
+        <div class="seg-group" id="simAccountGroup" style="display:none; width:100%; margin-top:8px;" role="group" aria-label="模擬倉位切換">
+          <button class="seg-btn" data-sim-account="1000" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">1000U・5x</button>
+          <button class="seg-btn" data-sim-account="500" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">500U・5x</button>
+          <button class="seg-btn" data-sim-account="250" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">250U・5x</button>
+          <button class="seg-btn" data-sim-account="1000_20x" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">1000U・20x</button>
         </div>
       </div>
       <div class="split-selector">
@@ -532,7 +538,8 @@
       { id: "S5", name: "策略5_凱皇原版", short: "S5 凱皇原版", base: 2.35, vol: 3.4 },
       { id: "S6", name: "策略6_量價共振", short: "S6 量價共振", base: 1.50, vol: 2.5 },
       { id: "S7", name: "策略7_TG守門員", short: "S7 TG守門員", base: 0.95, vol: 1.8 },
-      { id: "S8", name: "策略8_King趨勢優化", short: "S8 King趨勢", base: 1.2, vol: 2.0 }
+      { id: "S8", name: "策略8_King趨勢優化", short: "S8 King趨勢", base: 1.2, vol: 2.0 },
+      { id: "S9", name: "策略9_凱皇趨勢優化", short: "S9 凱皇趨勢", base: 1.0, vol: 2.5 }
     ];
 
     // 空資料集：連線前 / 連線失敗時使用，不再用亂數假資料冒充真實績效
@@ -626,6 +633,8 @@
       lastOkAt: "",
       jsonUrl: localStorage.getItem("bot1_json_url") ?? BOT1_DEFAULT_URL,
       simUrl: localStorage.getItem("sim_json_url") || SIM_DEFAULT_URL,
+      simAccount: localStorage.getItem("sim_account") || "1000",
+      simRaw: null,
       pollSec: Number(localStorage.getItem("bot1_poll_sec") || "60"),
       pollTimer: null
     };
@@ -725,7 +734,7 @@
     function renderChart(strategy, rows) {
       const metricLabel = state.metric === "daily" ? "當日盈虧 %" : "累計盈虧 %";
       const groupLabel = state.botMode === "sim"
-        ? "模擬各1000U・5x逐倉"
+        ? `模擬 ${state.dataset.accountLabel || "1000U・5x"} 逐倉`
         : (state.group === "original" ? "原版" : "自選風控對照");
       const totalCumNow = rows.length ? rows[rows.length - 1].cumulative_pct : 0;
       const lightIcon = totalCumNow > 0 ? "🟢" : (totalCumNow < 0 ? "🔴" : "⚪");
@@ -863,8 +872,34 @@
       } else if (ds.isEmpty) {
         el.textContent = "資料載入中…";
       } else {
-        el.textContent = `即時連線模式・資料更新於 ${ds.updated_at || "-"}`;
+        const since = state.botMode === "sim" && ds.first_entry_time
+          ? `・${ds.accountLabel || ""} 首筆開倉 ${ds.first_entry_time}` : "";
+        el.textContent = `即時連線模式・資料更新於 ${ds.updated_at || "-"}${since}`;
       }
+    }
+
+    // 模擬倉位機：JSON 的 "accounts" 底下有 1000 / 500 / 250 / 1000_20x 四組，依按鈕切換（不用重新抓）
+    function applySimAccount() {
+      const json = state.simRaw;
+      if (!json) return;
+      const accs = json.accounts || {};
+      let key = state.simAccount;
+      if (!accs[key]) key = accs["1000"] ? "1000" : (Object.keys(accs)[0] || "");
+      const acc = accs[key];
+      state.dataset = acc
+        ? { ...json, strategies: acc.strategies, accountKey: key, accountLabel: acc.label,
+            first_entry_time: acc.first_entry_time || "", isSample: false, isEmpty: false, mode: "sim" }
+        : { ...json, accountLabel: "1000U・5x", isSample: false, isEmpty: false, mode: "sim" };
+      document.querySelectorAll('[data-sim-account]').forEach(b => {
+        const has = !Object.keys(accs).length ? b.dataset.simAccount === "1000" : !!accs[b.dataset.simAccount];
+        b.style.opacity = has ? "1" : "0.4";
+        b.classList.toggle("active", b.dataset.simAccount === (acc ? key : "1000"));
+      });
+    }
+
+    function syncSimAccountVisibility() {
+      const g = document.getElementById("simAccountGroup");
+      if (g) g.style.display = state.botMode === "sim" ? "flex" : "none";
     }
 
     function renderAll() {
@@ -889,7 +924,12 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (!json || !json.strategies) throw new Error("JSON 格式缺少 strategies 欄位");
-        state.dataset = { ...json, isSample: false, isEmpty: false, mode: state.botMode };
+        if (state.botMode === "sim") {
+          state.simRaw = json;
+          applySimAccount();
+        } else {
+          state.dataset = { ...json, isSample: false, isEmpty: false, mode: state.botMode };
+        }
         state.lastError = "";
         state.lastOkAt = new Date().toLocaleTimeString("zh-TW", { hour12: false });
         renderAll();
@@ -924,7 +964,21 @@
           groupGroup.style.opacity = state.botMode === "sim" ? "0.45" : "1";
           groupGroup.style.pointerEvents = state.botMode === "sim" ? "none" : "auto";
         }
+        syncSimAccountVisibility();
         fetchRemoteData();
+      };
+    });
+
+    document.querySelectorAll('[data-sim-account]').forEach(btn => {
+      btn.onclick = () => {
+        state.simAccount = btn.dataset.simAccount;
+        localStorage.setItem("sim_account", state.simAccount);
+        if (state.simRaw && state.botMode === "sim") {
+          applySimAccount();
+          renderAll();
+        } else {
+          fetchRemoteData();
+        }
       };
     });
 
