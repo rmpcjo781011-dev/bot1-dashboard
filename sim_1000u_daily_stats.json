@@ -1,6 +1,6 @@
 {
   "bot": "模擬倉位機（1000U・500U・250U 5x / 1000U 20x，逐倉・每單5U；漲勢做多 1x）",
-  "updated_at": "2026-12-09 00:26:26",
+  "updated_at": "2026-12-09 00:31:28",
   "source_file": "sim_1000u_trades_log.csv",
   "capital_per_strategy": 1000.0,
   "first_entry_time": "2026-12-06 09:15:04",
@@ -11,7 +11,7 @@
       "name": "策略1_凱皇73.7%優化",
       "short": "S1 凱皇優化",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-08 23:46:32",
+      "last_entry_time": "2026-12-09 00:30:28",
       "original": [
         {
           "date": "2026-11-10",
@@ -442,7 +442,7 @@
       "name": "策略2_夏洛克",
       "short": "S2 夏洛克",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-09 00:15:10",
+      "last_entry_time": "2026-12-09 00:30:27",
       "original": [
         {
           "date": "2026-11-10",
@@ -649,10 +649,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": -0.15,
-          "pnl_usdt": -1.53,
-          "trades": 5,
-          "win_rate": 20.0
+          "daily_pct": -0.11,
+          "pnl_usdt": -1.05,
+          "trades": 6,
+          "win_rate": 33.3
         }
       ],
       "risk_control": [
@@ -861,10 +861,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": -0.15,
-          "pnl_usdt": -1.53,
-          "trades": 5,
-          "win_rate": 20.0
+          "daily_pct": -0.11,
+          "pnl_usdt": -1.05,
+          "trades": 6,
+          "win_rate": 33.3
         }
       ]
     },
@@ -1304,7 +1304,7 @@
       "name": "策略4_King",
       "short": "S4 King",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-09 00:15:13",
+      "last_entry_time": "2026-12-09 00:30:29",
       "original": [
         {
           "date": "2026-11-10",
@@ -1511,10 +1511,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": 0.15,
-          "pnl_usdt": 1.5,
-          "trades": 7,
-          "win_rate": 57.1
+          "daily_pct": 0.22,
+          "pnl_usdt": 2.25,
+          "trades": 8,
+          "win_rate": 62.5
         }
       ],
       "risk_control": [
@@ -1723,10 +1723,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": 0.15,
-          "pnl_usdt": 1.5,
-          "trades": 7,
-          "win_rate": 57.1
+          "daily_pct": 0.22,
+          "pnl_usdt": 2.25,
+          "trades": 8,
+          "win_rate": 62.5
         }
       ]
     },
@@ -1735,7 +1735,7 @@
       "name": "策略5_凱皇原版",
       "short": "S5 凱皇原版",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-09 00:15:16",
+      "last_entry_time": "2026-12-09 00:30:30",
       "original": [
         {
           "date": "2026-11-10",
@@ -1942,10 +1942,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": 0.1,
-          "pnl_usdt": 1.04,
-          "trades": 16,
-          "win_rate": 50.0
+          "daily_pct": 0.02,
+          "pnl_usdt": 0.16,
+          "trades": 20,
+          "win_rate": 45.0
         }
       ],
       "risk_control": [
@@ -2154,10 +2154,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": 0.1,
-          "pnl_usdt": 1.04,
-          "trades": 16,
-          "win_rate": 50.0
+          "daily_pct": 0.02,
+          "pnl_usdt": 0.16,
+          "trades": 20,
+          "win_rate": 45.0
         }
       ]
     },
@@ -2166,7 +2166,7 @@
       "name": "策略6_量價共振",
       "short": "S6 量價共振",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-09 00:15:15",
+      "last_entry_time": "2026-12-09 00:30:23",
       "original": [
         {
           "date": "2026-11-10",
@@ -2373,10 +2373,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": 0.2,
-          "pnl_usdt": 2.0,
-          "trades": 5,
-          "win_rate": 80.0
+          "daily_pct": 0.15,
+          "pnl_usdt": 1.5,
+          "trades": 6,
+          "win_rate": 66.7
         }
       ],
       "risk_control": [
@@ -2585,10 +2585,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": 0.2,
-          "pnl_usdt": 2.0,
-          "trades": 5,
-          "win_rate": 80.0
+          "daily_pct": 0.15,
+          "pnl_usdt": 1.5,
+          "trades": 6,
+          "win_rate": 66.7
         }
       ]
     },
@@ -3459,7 +3459,7 @@
       "name": "策略9_凱皇趨勢優化",
       "short": "S9 凱皇趨勢",
       "first_entry_time": "2026-12-08 14:33:55",
-      "last_entry_time": "2026-12-09 00:15:16",
+      "last_entry_time": "2026-12-09 00:30:30",
       "original": [
         {
           "date": "2026-11-10",
@@ -3666,9 +3666,9 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": -0.4,
-          "pnl_usdt": -4.0,
-          "trades": 8,
+          "daily_pct": -0.45,
+          "pnl_usdt": -4.5,
+          "trades": 9,
           "win_rate": 0.0
         }
       ],
@@ -3878,9 +3878,9 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": -0.4,
-          "pnl_usdt": -4.0,
-          "trades": 8,
+          "daily_pct": -0.45,
+          "pnl_usdt": -4.5,
+          "trades": 9,
           "win_rate": 0.0
         }
       ]
@@ -3890,7 +3890,7 @@
       "name": "策略10_漲勢做多(自改版)",
       "short": "S10 漲勢做多",
       "first_entry_time": "2026-12-08 14:33:54",
-      "last_entry_time": "2026-12-09 00:00:19",
+      "last_entry_time": "2026-12-09 00:30:14",
       "original": [
         {
           "date": "2026-11-10",
@@ -4097,10 +4097,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": -0.05,
-          "pnl_usdt": -0.5,
-          "trades": 8,
-          "win_rate": 25.0
+          "daily_pct": -0.1,
+          "pnl_usdt": -1.0,
+          "trades": 9,
+          "win_rate": 22.2
         }
       ],
       "risk_control": [
@@ -4309,10 +4309,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": -0.05,
-          "pnl_usdt": -0.5,
-          "trades": 8,
-          "win_rate": 25.0
+          "daily_pct": -0.1,
+          "pnl_usdt": -1.0,
+          "trades": 9,
+          "win_rate": 22.2
         }
       ]
     },
@@ -4757,18 +4757,18 @@
       "leverage": 5,
       "source_file": "sim_1000u_trades_log.csv",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-09 00:15:16",
-      "open_count": 627,
-      "net_usdt": 158.57,
-      "net_roi_pct": 1.44,
-      "equity": 11158.58,
+      "last_entry_time": "2026-12-09 00:30:30",
+      "open_count": 655,
+      "net_usdt": 155.73,
+      "net_roi_pct": 1.42,
+      "equity": 11155.73,
       "strategies": {
         "S1": {
           "id": "S1",
           "name": "策略1_凱皇73.7%優化",
           "short": "S1 凱皇優化",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-08 23:46:32",
+          "last_entry_time": "2026-12-09 00:30:28",
           "original": [
             {
               "date": "2026-11-10",
@@ -5199,7 +5199,7 @@
           "name": "策略2_夏洛克",
           "short": "S2 夏洛克",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-09 00:15:10",
+          "last_entry_time": "2026-12-09 00:30:27",
           "original": [
             {
               "date": "2026-11-10",
@@ -5406,10 +5406,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.15,
-              "pnl_usdt": -1.53,
-              "trades": 5,
-              "win_rate": 20.0
+              "daily_pct": -0.11,
+              "pnl_usdt": -1.05,
+              "trades": 6,
+              "win_rate": 33.3
             }
           ],
           "risk_control": [
@@ -5618,10 +5618,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.15,
-              "pnl_usdt": -1.53,
-              "trades": 5,
-              "win_rate": 20.0
+              "daily_pct": -0.11,
+              "pnl_usdt": -1.05,
+              "trades": 6,
+              "win_rate": 33.3
             }
           ]
         },
@@ -6061,7 +6061,7 @@
           "name": "策略4_King",
           "short": "S4 King",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-09 00:15:13",
+          "last_entry_time": "2026-12-09 00:30:29",
           "original": [
             {
               "date": "2026-11-10",
@@ -6268,10 +6268,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.15,
-              "pnl_usdt": 1.5,
-              "trades": 7,
-              "win_rate": 57.1
+              "daily_pct": 0.22,
+              "pnl_usdt": 2.25,
+              "trades": 8,
+              "win_rate": 62.5
             }
           ],
           "risk_control": [
@@ -6480,10 +6480,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.15,
-              "pnl_usdt": 1.5,
-              "trades": 7,
-              "win_rate": 57.1
+              "daily_pct": 0.22,
+              "pnl_usdt": 2.25,
+              "trades": 8,
+              "win_rate": 62.5
             }
           ]
         },
@@ -6492,7 +6492,7 @@
           "name": "策略5_凱皇原版",
           "short": "S5 凱皇原版",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-09 00:15:16",
+          "last_entry_time": "2026-12-09 00:30:30",
           "original": [
             {
               "date": "2026-11-10",
@@ -6699,10 +6699,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.1,
-              "pnl_usdt": 1.04,
-              "trades": 16,
-              "win_rate": 50.0
+              "daily_pct": 0.02,
+              "pnl_usdt": 0.16,
+              "trades": 20,
+              "win_rate": 45.0
             }
           ],
           "risk_control": [
@@ -6911,10 +6911,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.1,
-              "pnl_usdt": 1.04,
-              "trades": 16,
-              "win_rate": 50.0
+              "daily_pct": 0.02,
+              "pnl_usdt": 0.16,
+              "trades": 20,
+              "win_rate": 45.0
             }
           ]
         },
@@ -6923,7 +6923,7 @@
           "name": "策略6_量價共振",
           "short": "S6 量價共振",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-09 00:15:15",
+          "last_entry_time": "2026-12-09 00:30:23",
           "original": [
             {
               "date": "2026-11-10",
@@ -7130,10 +7130,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.2,
-              "pnl_usdt": 2.0,
-              "trades": 5,
-              "win_rate": 80.0
+              "daily_pct": 0.15,
+              "pnl_usdt": 1.5,
+              "trades": 6,
+              "win_rate": 66.7
             }
           ],
           "risk_control": [
@@ -7342,10 +7342,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.2,
-              "pnl_usdt": 2.0,
-              "trades": 5,
-              "win_rate": 80.0
+              "daily_pct": 0.15,
+              "pnl_usdt": 1.5,
+              "trades": 6,
+              "win_rate": 66.7
             }
           ]
         },
@@ -8216,7 +8216,7 @@
           "name": "策略9_凱皇趨勢優化",
           "short": "S9 凱皇趨勢",
           "first_entry_time": "2026-12-08 14:33:55",
-          "last_entry_time": "2026-12-09 00:15:16",
+          "last_entry_time": "2026-12-09 00:30:30",
           "original": [
             {
               "date": "2026-11-10",
@@ -8423,9 +8423,9 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.4,
-              "pnl_usdt": -4.0,
-              "trades": 8,
+              "daily_pct": -0.45,
+              "pnl_usdt": -4.5,
+              "trades": 9,
               "win_rate": 0.0
             }
           ],
@@ -8635,9 +8635,9 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.4,
-              "pnl_usdt": -4.0,
-              "trades": 8,
+              "daily_pct": -0.45,
+              "pnl_usdt": -4.5,
+              "trades": 9,
               "win_rate": 0.0
             }
           ]
@@ -8647,7 +8647,7 @@
           "name": "策略10_漲勢做多(自改版)",
           "short": "S10 漲勢做多",
           "first_entry_time": "2026-12-08 14:33:54",
-          "last_entry_time": "2026-12-09 00:00:19",
+          "last_entry_time": "2026-12-09 00:30:14",
           "original": [
             {
               "date": "2026-11-10",
@@ -8854,10 +8854,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.05,
-              "pnl_usdt": -0.5,
-              "trades": 8,
-              "win_rate": 25.0
+              "daily_pct": -0.1,
+              "pnl_usdt": -1.0,
+              "trades": 9,
+              "win_rate": 22.2
             }
           ],
           "risk_control": [
@@ -9066,10 +9066,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.05,
-              "pnl_usdt": -0.5,
-              "trades": 8,
-              "win_rate": 25.0
+              "daily_pct": -0.1,
+              "pnl_usdt": -1.0,
+              "trades": 9,
+              "win_rate": 22.2
             }
           ]
         },
@@ -9527,18 +9527,18 @@
       "leverage": 5,
       "source_file": "sim_500u_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
-      "last_entry_time": "2026-12-09 00:15:16",
-      "open_count": 585,
-      "net_usdt": -69.02,
-      "net_roi_pct": -1.25,
-      "equity": 5430.98,
+      "last_entry_time": "2026-12-09 00:30:29",
+      "open_count": 598,
+      "net_usdt": -70.74,
+      "net_roi_pct": -1.29,
+      "equity": 5429.26,
       "strategies": {
         "S1": {
           "id": "S1",
           "name": "策略1_凱皇73.7%優化",
           "short": "S1 凱皇優化",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 23:46:32",
+          "last_entry_time": "2026-12-09 00:30:28",
           "original": [
             {
               "date": "2026-11-10",
@@ -9969,7 +9969,7 @@
           "name": "策略2_夏洛克",
           "short": "S2 夏洛克",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:10",
+          "last_entry_time": "2026-12-09 00:30:27",
           "original": [
             {
               "date": "2026-11-10",
@@ -10176,10 +10176,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.31,
-              "pnl_usdt": -1.53,
-              "trades": 5,
-              "win_rate": 20.0
+              "daily_pct": -0.21,
+              "pnl_usdt": -1.05,
+              "trades": 6,
+              "win_rate": 33.3
             }
           ],
           "risk_control": [
@@ -10388,10 +10388,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.31,
-              "pnl_usdt": -1.53,
-              "trades": 5,
-              "win_rate": 20.0
+              "daily_pct": -0.21,
+              "pnl_usdt": -1.05,
+              "trades": 6,
+              "win_rate": 33.3
             }
           ]
         },
@@ -10831,7 +10831,7 @@
           "name": "策略4_King",
           "short": "S4 King",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:13",
+          "last_entry_time": "2026-12-09 00:30:29",
           "original": [
             {
               "date": "2026-11-10",
@@ -11038,10 +11038,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.3,
-              "pnl_usdt": 1.5,
-              "trades": 7,
-              "win_rate": 57.1
+              "daily_pct": 0.45,
+              "pnl_usdt": 2.25,
+              "trades": 8,
+              "win_rate": 62.5
             }
           ],
           "risk_control": [
@@ -11250,10 +11250,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.3,
-              "pnl_usdt": 1.5,
-              "trades": 7,
-              "win_rate": 57.1
+              "daily_pct": 0.45,
+              "pnl_usdt": 2.25,
+              "trades": 8,
+              "win_rate": 62.5
             }
           ]
         },
@@ -11262,7 +11262,7 @@
           "name": "策略5_凱皇原版",
           "short": "S5 凱皇原版",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:16",
+          "last_entry_time": "2026-12-09 00:30:15",
           "original": [
             {
               "date": "2026-11-10",
@@ -11469,10 +11469,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.03,
-              "pnl_usdt": 0.14,
-              "trades": 11,
-              "win_rate": 45.5
+              "daily_pct": -0.05,
+              "pnl_usdt": -0.23,
+              "trades": 14,
+              "win_rate": 42.9
             }
           ],
           "risk_control": [
@@ -11681,10 +11681,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.03,
-              "pnl_usdt": 0.14,
-              "trades": 11,
-              "win_rate": 45.5
+              "daily_pct": -0.05,
+              "pnl_usdt": -0.23,
+              "trades": 14,
+              "win_rate": 42.9
             }
           ]
         },
@@ -11693,7 +11693,7 @@
           "name": "策略6_量價共振",
           "short": "S6 量價共振",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:15",
+          "last_entry_time": "2026-12-09 00:30:23",
           "original": [
             {
               "date": "2026-11-10",
@@ -11900,10 +11900,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.4,
-              "pnl_usdt": 2.0,
-              "trades": 5,
-              "win_rate": 80.0
+              "daily_pct": 0.3,
+              "pnl_usdt": 1.5,
+              "trades": 6,
+              "win_rate": 66.7
             }
           ],
           "risk_control": [
@@ -12112,10 +12112,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.4,
-              "pnl_usdt": 2.0,
-              "trades": 5,
-              "win_rate": 80.0
+              "daily_pct": 0.3,
+              "pnl_usdt": 1.5,
+              "trades": 6,
+              "win_rate": 66.7
             }
           ]
         },
@@ -12986,7 +12986,7 @@
           "name": "策略9_凱皇趨勢優化",
           "short": "S9 凱皇趨勢",
           "first_entry_time": "2026-12-08 14:33:55",
-          "last_entry_time": "2026-12-09 00:15:16",
+          "last_entry_time": "2026-12-09 00:30:13",
           "original": [
             {
               "date": "2026-11-10",
@@ -13417,7 +13417,7 @@
           "name": "策略10_漲勢做多(自改版)",
           "short": "S10 漲勢做多",
           "first_entry_time": "2026-12-08 14:33:55",
-          "last_entry_time": "2026-12-09 00:00:19",
+          "last_entry_time": "2026-12-09 00:30:14",
           "original": [
             {
               "date": "2026-11-10",
@@ -13624,10 +13624,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.1,
-              "pnl_usdt": -0.5,
-              "trades": 8,
-              "win_rate": 25.0
+              "daily_pct": -0.2,
+              "pnl_usdt": -1.0,
+              "trades": 9,
+              "win_rate": 22.2
             }
           ],
           "risk_control": [
@@ -13836,10 +13836,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.1,
-              "pnl_usdt": -0.5,
-              "trades": 8,
-              "win_rate": 25.0
+              "daily_pct": -0.2,
+              "pnl_usdt": -1.0,
+              "trades": 9,
+              "win_rate": 22.2
             }
           ]
         },
@@ -14297,18 +14297,18 @@
       "leverage": 5,
       "source_file": "sim_250u_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
-      "last_entry_time": "2026-12-09 00:15:17",
-      "open_count": 380,
-      "net_usdt": -36.65,
-      "net_roi_pct": -1.33,
-      "equity": 2713.35,
+      "last_entry_time": "2026-12-09 00:30:29",
+      "open_count": 389,
+      "net_usdt": -38.32,
+      "net_roi_pct": -1.39,
+      "equity": 2711.68,
       "strategies": {
         "S1": {
           "id": "S1",
           "name": "策略1_凱皇73.7%優化",
           "short": "S1 凱皇優化",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 23:46:32",
+          "last_entry_time": "2026-12-09 00:30:28",
           "original": [
             {
               "date": "2026-11-10",
@@ -14739,7 +14739,7 @@
           "name": "策略2_夏洛克",
           "short": "S2 夏洛克",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:10",
+          "last_entry_time": "2026-12-09 00:30:27",
           "original": [
             {
               "date": "2026-11-10",
@@ -14946,10 +14946,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.25,
-              "pnl_usdt": -0.63,
-              "trades": 3,
-              "win_rate": 33.3
+              "daily_pct": -0.24,
+              "pnl_usdt": -0.6,
+              "trades": 5,
+              "win_rate": 40.0
             }
           ],
           "risk_control": [
@@ -15158,10 +15158,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.25,
-              "pnl_usdt": -0.63,
-              "trades": 3,
-              "win_rate": 33.3
+              "daily_pct": -0.24,
+              "pnl_usdt": -0.6,
+              "trades": 5,
+              "win_rate": 40.0
             }
           ]
         },
@@ -15601,7 +15601,7 @@
           "name": "策略4_King",
           "short": "S4 King",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:13",
+          "last_entry_time": "2026-12-09 00:30:29",
           "original": [
             {
               "date": "2026-11-10",
@@ -16032,7 +16032,7 @@
           "name": "策略5_凱皇原版",
           "short": "S5 凱皇原版",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:13",
+          "last_entry_time": "2026-12-09 00:30:12",
           "original": [
             {
               "date": "2026-11-10",
@@ -16239,10 +16239,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.3,
-              "pnl_usdt": 0.75,
-              "trades": 3,
-              "win_rate": 66.7
+              "daily_pct": 0.35,
+              "pnl_usdt": 0.88,
+              "trades": 5,
+              "win_rate": 60.0
             }
           ],
           "risk_control": [
@@ -16451,10 +16451,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.3,
-              "pnl_usdt": 0.75,
-              "trades": 3,
-              "win_rate": 66.7
+              "daily_pct": 0.35,
+              "pnl_usdt": 0.88,
+              "trades": 5,
+              "win_rate": 60.0
             }
           ]
         },
@@ -16463,7 +16463,7 @@
           "name": "策略6_量價共振",
           "short": "S6 量價共振",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:15",
+          "last_entry_time": "2026-12-09 00:30:23",
           "original": [
             {
               "date": "2026-11-10",
@@ -16670,10 +16670,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.8,
-              "pnl_usdt": 2.0,
-              "trades": 5,
-              "win_rate": 80.0
+              "daily_pct": 0.6,
+              "pnl_usdt": 1.5,
+              "trades": 6,
+              "win_rate": 66.7
             }
           ],
           "risk_control": [
@@ -16882,10 +16882,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.8,
-              "pnl_usdt": 2.0,
-              "trades": 5,
-              "win_rate": 80.0
+              "daily_pct": 0.6,
+              "pnl_usdt": 1.5,
+              "trades": 6,
+              "win_rate": 66.7
             }
           ]
         },
@@ -18187,7 +18187,7 @@
           "name": "策略10_漲勢做多(自改版)",
           "short": "S10 漲勢做多",
           "first_entry_time": "2026-12-08 14:33:55",
-          "last_entry_time": "2026-12-09 00:15:17",
+          "last_entry_time": "2026-12-09 00:30:14",
           "original": [
             {
               "date": "2026-11-10",
@@ -19067,18 +19067,18 @@
       "leverage": 20,
       "source_file": "sim_1000u_20x_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
-      "last_entry_time": "2026-12-09 00:15:16",
-      "open_count": 624,
-      "net_usdt": -216.17,
-      "net_roi_pct": -1.97,
-      "equity": 10783.83,
+      "last_entry_time": "2026-12-09 00:30:30",
+      "open_count": 652,
+      "net_usdt": -227.9,
+      "net_roi_pct": -2.07,
+      "equity": 10772.1,
       "strategies": {
         "S1": {
           "id": "S1",
           "name": "策略1_凱皇73.7%優化",
           "short": "S1 凱皇優化",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 23:46:32",
+          "last_entry_time": "2026-12-09 00:30:28",
           "original": [
             {
               "date": "2026-11-10",
@@ -19509,7 +19509,7 @@
           "name": "策略2_夏洛克",
           "short": "S2 夏洛克",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:10",
+          "last_entry_time": "2026-12-09 00:30:27",
           "original": [
             {
               "date": "2026-11-10",
@@ -19716,10 +19716,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.61,
-              "pnl_usdt": -6.13,
-              "trades": 5,
-              "win_rate": 20.0
+              "daily_pct": -0.42,
+              "pnl_usdt": -4.21,
+              "trades": 6,
+              "win_rate": 33.3
             }
           ],
           "risk_control": [
@@ -19928,10 +19928,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.61,
-              "pnl_usdt": -6.13,
-              "trades": 5,
-              "win_rate": 20.0
+              "daily_pct": -0.42,
+              "pnl_usdt": -4.21,
+              "trades": 6,
+              "win_rate": 33.3
             }
           ]
         },
@@ -20371,7 +20371,7 @@
           "name": "策略4_King",
           "short": "S4 King",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:13",
+          "last_entry_time": "2026-12-09 00:30:29",
           "original": [
             {
               "date": "2026-11-10",
@@ -20578,10 +20578,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.6,
-              "pnl_usdt": 6.0,
-              "trades": 7,
-              "win_rate": 57.1
+              "daily_pct": 0.9,
+              "pnl_usdt": 9.0,
+              "trades": 8,
+              "win_rate": 62.5
             }
           ],
           "risk_control": [
@@ -20790,10 +20790,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.6,
-              "pnl_usdt": 6.0,
-              "trades": 7,
-              "win_rate": 57.1
+              "daily_pct": 0.9,
+              "pnl_usdt": 9.0,
+              "trades": 8,
+              "win_rate": 62.5
             }
           ]
         },
@@ -20802,7 +20802,7 @@
           "name": "策略5_凱皇原版",
           "short": "S5 凱皇原版",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:16",
+          "last_entry_time": "2026-12-09 00:30:30",
           "original": [
             {
               "date": "2026-11-10",
@@ -21009,10 +21009,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.6,
-              "pnl_usdt": 6.02,
-              "trades": 15,
-              "win_rate": 53.3
+              "daily_pct": 0.25,
+              "pnl_usdt": 2.52,
+              "trades": 19,
+              "win_rate": 47.4
             }
           ],
           "risk_control": [
@@ -21221,10 +21221,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.6,
-              "pnl_usdt": 6.02,
-              "trades": 15,
-              "win_rate": 53.3
+              "daily_pct": 0.25,
+              "pnl_usdt": 2.52,
+              "trades": 19,
+              "win_rate": 47.4
             }
           ]
         },
@@ -21233,7 +21233,7 @@
           "name": "策略6_量價共振",
           "short": "S6 量價共振",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-09 00:15:15",
+          "last_entry_time": "2026-12-09 00:30:23",
           "original": [
             {
               "date": "2026-11-10",
@@ -21440,10 +21440,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.8,
-              "pnl_usdt": 8.0,
-              "trades": 5,
-              "win_rate": 80.0
+              "daily_pct": 0.6,
+              "pnl_usdt": 6.0,
+              "trades": 6,
+              "win_rate": 66.7
             }
           ],
           "risk_control": [
@@ -21652,10 +21652,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.8,
-              "pnl_usdt": 8.0,
-              "trades": 5,
-              "win_rate": 80.0
+              "daily_pct": 0.6,
+              "pnl_usdt": 6.0,
+              "trades": 6,
+              "win_rate": 66.7
             }
           ]
         },
@@ -22526,7 +22526,7 @@
           "name": "策略9_凱皇趨勢優化",
           "short": "S9 凱皇趨勢",
           "first_entry_time": "2026-12-08 14:33:55",
-          "last_entry_time": "2026-12-09 00:15:16",
+          "last_entry_time": "2026-12-09 00:30:30",
           "original": [
             {
               "date": "2026-11-10",
@@ -22733,9 +22733,9 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -1.6,
-              "pnl_usdt": -15.98,
-              "trades": 8,
+              "daily_pct": -1.8,
+              "pnl_usdt": -17.98,
+              "trades": 9,
               "win_rate": 0.0
             }
           ],
@@ -22945,9 +22945,9 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -1.6,
-              "pnl_usdt": -15.98,
-              "trades": 8,
+              "daily_pct": -1.8,
+              "pnl_usdt": -17.98,
+              "trades": 9,
               "win_rate": 0.0
             }
           ]
@@ -22957,7 +22957,7 @@
           "name": "策略10_漲勢做多(自改版)",
           "short": "S10 漲勢做多",
           "first_entry_time": "2026-12-08 14:33:55",
-          "last_entry_time": "2026-12-09 00:00:19",
+          "last_entry_time": "2026-12-09 00:30:14",
           "original": [
             {
               "date": "2026-11-10",
@@ -23164,10 +23164,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.2,
-              "pnl_usdt": -2.01,
-              "trades": 8,
-              "win_rate": 25.0
+              "daily_pct": -0.4,
+              "pnl_usdt": -4.01,
+              "trades": 9,
+              "win_rate": 22.2
             }
           ],
           "risk_control": [
@@ -23376,10 +23376,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.2,
-              "pnl_usdt": -2.01,
-              "trades": 8,
-              "win_rate": 25.0
+              "daily_pct": -0.4,
+              "pnl_usdt": -4.01,
+              "trades": 9,
+              "win_rate": 22.2
             }
           ]
         },
@@ -23839,9 +23839,9 @@
       "first_entry_time": "2026-12-08 12:01:49",
       "last_entry_time": "2026-12-09 00:05:34",
       "open_count": 6,
-      "net_usdt": -3.73,
+      "net_usdt": -3.47,
       "net_roi_pct": -0.07,
-      "equity": 4996.27,
+      "equity": 4996.53,
       "strategies": {
         "ALL": {
           "id": "ALL",
