@@ -1,6 +1,6 @@
 {
   "bot": "模擬倉位機（1000U・500U・250U 5x / 1000U 20x，逐倉・每單5U；漲勢做多 1x）",
-  "updated_at": "2026-12-08 12:10:51",
+  "updated_at": "2026-12-08 12:15:51",
   "source_file": "sim_1000u_trades_log.csv",
   "capital_per_strategy": 1000.0,
   "first_entry_time": "2026-12-06 09:15:04",
@@ -442,7 +442,7 @@
       "name": "策略2_夏洛克",
       "short": "S2 夏洛克",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-08 11:54:58",
+      "last_entry_time": "2026-12-08 12:15:11",
       "original": [
         {
           "date": "2026-11-09",
@@ -873,7 +873,7 @@
       "name": "策略3_U哥",
       "short": "S3 U哥",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-08 12:00:12",
+      "last_entry_time": "2026-12-08 12:15:09",
       "original": [
         {
           "date": "2026-11-09",
@@ -1304,7 +1304,7 @@
       "name": "策略4_King",
       "short": "S4 King",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-08 12:00:08",
+      "last_entry_time": "2026-12-08 12:15:11",
       "original": [
         {
           "date": "2026-11-09",
@@ -1735,7 +1735,7 @@
       "name": "策略5_凱皇原版",
       "short": "S5 凱皇原版",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-08 12:00:10",
+      "last_entry_time": "2026-12-08 12:15:12",
       "original": [
         {
           "date": "2026-11-09",
@@ -2166,7 +2166,7 @@
       "name": "策略6_量價共振",
       "short": "S6 量價共振",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-08 12:00:11",
+      "last_entry_time": "2026-12-08 12:15:11",
       "original": [
         {
           "date": "2026-11-09",
@@ -3464,11 +3464,11 @@
       "leverage": 5,
       "source_file": "sim_1000u_trades_log.csv",
       "first_entry_time": "2026-12-06 09:15:04",
-      "last_entry_time": "2026-12-08 12:02:56",
-      "open_count": 499,
-      "net_usdt": 180.52,
-      "net_roi_pct": 2.26,
-      "equity": 8180.52,
+      "last_entry_time": "2026-12-08 12:15:12",
+      "open_count": 516,
+      "net_usdt": 179.24,
+      "net_roi_pct": 2.24,
+      "equity": 8179.24,
       "strategies": {
         "S1": {
           "id": "S1",
@@ -3906,7 +3906,7 @@
           "name": "策略2_夏洛克",
           "short": "S2 夏洛克",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-08 11:54:58",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -4337,7 +4337,7 @@
           "name": "策略3_U哥",
           "short": "S3 U哥",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-08 12:00:12",
+          "last_entry_time": "2026-12-08 12:15:09",
           "original": [
             {
               "date": "2026-11-09",
@@ -4768,7 +4768,7 @@
           "name": "策略4_King",
           "short": "S4 King",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-08 12:00:08",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -5199,7 +5199,7 @@
           "name": "策略5_凱皇原版",
           "short": "S5 凱皇原版",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-08 12:00:10",
+          "last_entry_time": "2026-12-08 12:15:12",
           "original": [
             {
               "date": "2026-11-09",
@@ -5630,7 +5630,7 @@
           "name": "策略6_量價共振",
           "short": "S6 量價共振",
           "first_entry_time": "2026-12-06 09:15:04",
-          "last_entry_time": "2026-12-08 12:00:11",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -6938,18 +6938,18 @@
       "leverage": 5,
       "source_file": "sim_500u_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
-      "last_entry_time": "2026-12-08 12:02:56",
-      "open_count": 413,
-      "net_usdt": -42.34,
-      "net_roi_pct": -1.06,
-      "equity": 3957.66,
+      "last_entry_time": "2026-12-08 12:15:11",
+      "open_count": 429,
+      "net_usdt": -43.37,
+      "net_roi_pct": -1.08,
+      "equity": 3956.63,
       "strategies": {
         "S1": {
           "id": "S1",
           "name": "策略1_凱皇73.7%優化",
           "short": "S1 凱皇優化",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 11:55:01",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -7380,7 +7380,7 @@
           "name": "策略2_夏洛克",
           "short": "S2 夏洛克",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 11:54:58",
+          "last_entry_time": "2026-12-08 12:15:10",
           "original": [
             {
               "date": "2026-11-09",
@@ -7811,7 +7811,7 @@
           "name": "策略3_U哥",
           "short": "S3 U哥",
           "first_entry_time": "2026-12-07 22:05:28",
-          "last_entry_time": "2026-12-08 12:00:12",
+          "last_entry_time": "2026-12-08 12:15:09",
           "original": [
             {
               "date": "2026-11-09",
@@ -8242,7 +8242,7 @@
           "name": "策略4_King",
           "short": "S4 King",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:08",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -8673,7 +8673,7 @@
           "name": "策略5_凱皇原版",
           "short": "S5 凱皇原版",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:10",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -9104,7 +9104,7 @@
           "name": "策略6_量價共振",
           "short": "S6 量價共振",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:11",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -10412,18 +10412,18 @@
       "leverage": 5,
       "source_file": "sim_250u_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
-      "last_entry_time": "2026-12-08 12:02:56",
-      "open_count": 245,
-      "net_usdt": -18.14,
-      "net_roi_pct": -0.91,
-      "equity": 1981.86,
+      "last_entry_time": "2026-12-08 12:15:11",
+      "open_count": 255,
+      "net_usdt": -19.26,
+      "net_roi_pct": -0.96,
+      "equity": 1980.74,
       "strategies": {
         "S1": {
           "id": "S1",
           "name": "策略1_凱皇73.7%優化",
           "short": "S1 凱皇優化",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 11:45:08",
+          "last_entry_time": "2026-12-08 12:15:09",
           "original": [
             {
               "date": "2026-11-09",
@@ -11285,7 +11285,7 @@
           "name": "策略3_U哥",
           "short": "S3 U哥",
           "first_entry_time": "2026-12-07 22:05:28",
-          "last_entry_time": "2026-12-08 12:00:12",
+          "last_entry_time": "2026-12-08 12:15:09",
           "original": [
             {
               "date": "2026-11-09",
@@ -11716,7 +11716,7 @@
           "name": "策略4_King",
           "short": "S4 King",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:08",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -12147,7 +12147,7 @@
           "name": "策略5_凱皇原版",
           "short": "S5 凱皇原版",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:09",
+          "last_entry_time": "2026-12-08 12:15:08",
           "original": [
             {
               "date": "2026-11-09",
@@ -12578,7 +12578,7 @@
           "name": "策略6_量價共振",
           "short": "S6 量價共振",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:10",
+          "last_entry_time": "2026-12-08 12:15:10",
           "original": [
             {
               "date": "2026-11-09",
@@ -13886,11 +13886,11 @@
       "leverage": 20,
       "source_file": "sim_1000u_20x_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
-      "last_entry_time": "2026-12-08 12:02:56",
-      "open_count": 486,
-      "net_usdt": -156.24,
-      "net_roi_pct": -1.95,
-      "equity": 7843.76,
+      "last_entry_time": "2026-12-08 12:15:12",
+      "open_count": 503,
+      "net_usdt": -163.76,
+      "net_roi_pct": -2.05,
+      "equity": 7836.24,
       "strategies": {
         "S1": {
           "id": "S1",
@@ -14328,7 +14328,7 @@
           "name": "策略2_夏洛克",
           "short": "S2 夏洛克",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 11:54:58",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -14759,7 +14759,7 @@
           "name": "策略3_U哥",
           "short": "S3 U哥",
           "first_entry_time": "2026-12-07 22:05:28",
-          "last_entry_time": "2026-12-08 12:00:12",
+          "last_entry_time": "2026-12-08 12:15:09",
           "original": [
             {
               "date": "2026-11-09",
@@ -15190,7 +15190,7 @@
           "name": "策略4_King",
           "short": "S4 King",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:08",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -15621,7 +15621,7 @@
           "name": "策略5_凱皇原版",
           "short": "S5 凱皇原版",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:11",
+          "last_entry_time": "2026-12-08 12:15:12",
           "original": [
             {
               "date": "2026-11-09",
@@ -16052,7 +16052,7 @@
           "name": "策略6_量價共振",
           "short": "S6 量價共振",
           "first_entry_time": "2026-12-07 22:05:27",
-          "last_entry_time": "2026-12-08 12:00:11",
+          "last_entry_time": "2026-12-08 12:15:11",
           "original": [
             {
               "date": "2026-11-09",
@@ -17362,9 +17362,9 @@
       "first_entry_time": "2026-12-08 12:01:49",
       "last_entry_time": "2026-12-08 12:01:49",
       "open_count": 2,
-      "net_usdt": 0.34,
+      "net_usdt": 0.28,
       "net_roi_pct": 0.01,
-      "equity": 5000.34,
+      "equity": 5000.28,
       "strategies": {
         "ALL": {
           "id": "ALL",
