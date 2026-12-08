@@ -1,6 +1,6 @@
 {
   "bot": "機器人一號（幣圈訊號）",
-  "updated_at": "2026-12-08 11:53:53",
+  "updated_at": "2026-12-08 11:55:51",
   "source_file": "trade_performance_log.csv",
   "strategies": {
     "S1": {
@@ -366,9 +366,9 @@
         },
         {
           "date": "2026-12-08",
-          "daily_pct": -14.45,
-          "trades": 35,
-          "win_rate": 45.7
+          "daily_pct": -11.47,
+          "trades": 36,
+          "win_rate": 47.2
         }
       ]
     },
@@ -1291,9 +1291,9 @@
         },
         {
           "date": "2026-12-08",
-          "daily_pct": -40.4,
-          "trades": 104,
-          "win_rate": 33.7
+          "daily_pct": -44.4,
+          "trades": 106,
+          "win_rate": 33.0
         }
       ],
       "risk_control": [
@@ -1473,9 +1473,9 @@
         },
         {
           "date": "2026-12-08",
-          "daily_pct": -79.07,
-          "trades": 95,
-          "win_rate": 33.7
+          "daily_pct": -89.92,
+          "trades": 96,
+          "win_rate": 33.3
         }
       ]
     },
@@ -1660,9 +1660,9 @@
         },
         {
           "date": "2026-12-08",
-          "daily_pct": -80.0,
-          "trades": 292,
-          "win_rate": 38.4
+          "daily_pct": -81.5,
+          "trades": 295,
+          "win_rate": 38.3
         }
       ],
       "risk_control": [
@@ -1842,9 +1842,9 @@
         },
         {
           "date": "2026-12-08",
-          "daily_pct": -110.16,
-          "trades": 216,
-          "win_rate": 38.9
+          "daily_pct": -118.03,
+          "trades": 218,
+          "win_rate": 39.0
         }
       ]
     },
@@ -2029,9 +2029,9 @@
         },
         {
           "date": "2026-12-08",
-          "daily_pct": -39.5,
-          "trades": 76,
-          "win_rate": 32.9
+          "daily_pct": -41.5,
+          "trades": 77,
+          "win_rate": 32.5
         }
       ],
       "risk_control": [
@@ -3318,9 +3318,747 @@
         },
         {
           "date": "2026-12-08",
-          "daily_pct": -56.03,
-          "trades": 122,
-          "win_rate": 36.1
+          "daily_pct": -53.05,
+          "trades": 123,
+          "win_rate": 36.6
+        }
+      ]
+    },
+    "S10": {
+      "id": "S10",
+      "name": "策略10_漲勢做多(自改版)",
+      "short": "S10 漲勢做多",
+      "original": [
+        {
+          "date": "2026-11-09",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-11",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-14",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-15",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-21",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-22",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-28",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-29",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-06",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        }
+      ],
+      "risk_control": [
+        {
+          "date": "2026-11-09",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-11",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-14",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-15",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-21",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-22",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-28",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-29",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-06",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        }
+      ]
+    },
+    "S11": {
+      "id": "S11",
+      "name": "策略11_TG跟單原版(不過濾)",
+      "short": "S11 TG原版",
+      "original": [
+        {
+          "date": "2026-11-09",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-11",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-14",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-15",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-21",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-22",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-28",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-29",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-06",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        }
+      ],
+      "risk_control": [
+        {
+          "date": "2026-11-09",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-11",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-14",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-15",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-21",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-22",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-28",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-29",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-05",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-06",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "daily_pct": 0.0,
+          "trades": 0,
+          "win_rate": 0.0
         }
       ]
     }
