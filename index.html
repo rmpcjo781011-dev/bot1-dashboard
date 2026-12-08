@@ -441,13 +441,14 @@
       <div style="margin-bottom:10px;">
         <div class="seg-group" style="display:flex; width:100%;" role="group" aria-label="機器人來源切換">
           <button class="seg-btn active" data-bot="bot1" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🤖 機器人一號（策略績效）</button>
-          <button class="seg-btn" data-bot="sim" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🧪 模擬倉位機（四種倉位）</button>
+          <button class="seg-btn" data-bot="sim" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🧪 模擬倉位機（五種倉位）</button>
         </div>
-        <div class="seg-group" id="simAccountGroup" style="display:none; width:100%; margin-top:8px;" role="group" aria-label="模擬倉位切換">
+        <div class="seg-group" id="simAccountGroup" style="display:none; width:100%; margin-top:8px; flex-wrap:wrap; gap:4px;" role="group" aria-label="模擬倉位切換">
           <button class="seg-btn" data-sim-account="1000" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">1000U・5x</button>
           <button class="seg-btn" data-sim-account="500" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">500U・5x</button>
           <button class="seg-btn" data-sim-account="250" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">250U・5x</button>
           <button class="seg-btn" data-sim-account="1000_20x" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">1000U・20x</button>
+          <button class="seg-btn" data-sim-account="uptrend" style="flex:1 1 100%; padding:7px 4px; font-size:0.78rem;">🚀 漲勢做多・1x（ETH/BTC 5策略）</button>
         </div>
       </div>
       <div class="split-selector">
@@ -539,7 +540,9 @@
       { id: "S6", name: "策略6_量價共振", short: "S6 量價共振", base: 1.50, vol: 2.5 },
       { id: "S7", name: "策略7_TG守門員", short: "S7 TG守門員", base: 0.95, vol: 1.8 },
       { id: "S8", name: "策略8_King趨勢優化", short: "S8 King趨勢", base: 1.2, vol: 2.0 },
-      { id: "S9", name: "策略9_凱皇趨勢優化", short: "S9 凱皇趨勢", base: 1.0, vol: 2.5 }
+      { id: "S9", name: "策略9_凱皇趨勢優化", short: "S9 凱皇趨勢", base: 1.0, vol: 2.5 },
+      { id: "S10", name: "策略10_漲勢做多(自改版)", short: "S10 漲勢做多", base: 0.8, vol: 2.0 },
+      { id: "S11", name: "策略11_TG跟單原版(不過濾)", short: "S11 TG原版", base: 0.5, vol: 2.5 }
     ];
 
     // 空資料集：連線前 / 連線失敗時使用，不再用亂數假資料冒充真實績效
@@ -652,10 +655,29 @@
       return "flat";
     }
 
+    // 目前可選的策略清單：模擬倉位機照 JSON 的 strategy_order（漲勢做多那組是 ALL + UP1~UP5），機器人一號用 S1~S10
+    function currentStrategyList() {
+      const ds = state.dataset || {};
+      const order = state.botMode === "sim" && Array.isArray(ds.strategy_order) ? ds.strategy_order : null;
+      if (!order || !order.length) return STRATEGIES;
+      const sts = ds.strategies || {};
+      return order.map(id => {
+        const known = STRATEGIES.find(s => s.id === id);
+        const st = sts[id] || {};
+        return { id, name: st.name || (known && known.name) || id, short: st.short || (known && known.short) || id };
+      });
+    }
+
+    function ensureStrategyInList() {
+      const list = currentStrategyList();
+      if (!list.some(s => s.id === state.strategyId)) state.strategyId = list[0].id;
+    }
+
     function renderStrategyPills() {
       const wrap = document.getElementById("strategyPills");
       wrap.innerHTML = "";
-      STRATEGIES.forEach((st) => {
+      ensureStrategyInList();
+      currentStrategyList().forEach((st) => {
         const btn = document.createElement("button");
         btn.className = `pill ${state.strategyId === st.id ? "active" : ""}`;
         btn.textContent = st.name;
@@ -670,7 +692,8 @@
     }
 
     function getSlicedSeries() {
-      const meta = STRATEGIES.find(s => s.id === state.strategyId) || STRATEGIES[0];
+      const list = currentStrategyList();
+      const meta = list.find(s => s.id === state.strategyId) || list[0];
       // 找不到這個策略就顯示空白（舊版會默默改顯示 S1 的數字，容易誤會）
       const stObj = (state.dataset.strategies || {})[state.strategyId]
         || { id: meta.id, name: `${meta.name}（尚無資料）`, short: meta.short, original: [], risk_control: [] };
@@ -887,7 +910,7 @@
       if (!accs[key]) key = accs["1000"] ? "1000" : (Object.keys(accs)[0] || "");
       const acc = accs[key];
       state.dataset = acc
-        ? { ...json, strategies: acc.strategies, accountKey: key, accountLabel: acc.label,
+        ? { ...json, strategies: acc.strategies, strategy_order: acc.strategy_order || null, accountKey: key, accountLabel: acc.label,
             first_entry_time: acc.first_entry_time || "", isSample: false, isEmpty: false, mode: "sim" }
         : { ...json, accountLabel: "1000U・5x", isSample: false, isEmpty: false, mode: "sim" };
       document.querySelectorAll('[data-sim-account]').forEach(b => {
@@ -903,6 +926,7 @@
     }
 
     function renderAll() {
+      renderStrategyPills();
       const { strategy, rows } = getSlicedSeries();
       renderKPIs(strategy, rows);
       renderChart(strategy, rows);
