@@ -448,7 +448,7 @@
           <button class="seg-btn" data-sim-account="500" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">500U・5x</button>
           <button class="seg-btn" data-sim-account="250" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">250U・5x</button>
           <button class="seg-btn" data-sim-account="1000_20x" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">1000U・20x</button>
-          <button class="seg-btn" data-sim-account="uptrend" style="flex:1 1 100%; padding:7px 4px; font-size:0.78rem;">🚀 漲勢做多・1x（ETH/BTC 5策略）</button>
+          <button class="seg-btn" data-sim-account="uptrend" style="flex:1 1 100%; padding:7px 4px; font-size:0.78rem;">🚀 漲勢做多・1x（熱門幣 5策略）</button>
         </div>
       </div>
       <div class="split-selector">
@@ -655,7 +655,7 @@
       return "flat";
     }
 
-    // 目前可選的策略清單：模擬倉位機照 JSON 的 strategy_order（漲勢做多那組是 ALL + UP1~UP5），機器人一號用 S1~S10
+    // 目前可選的策略清單：模擬倉位機照 JSON 的 strategy_order（漲勢做多那組是 ALL + UP1~UP5），機器人一號用 S1~S11
     function currentStrategyList() {
       const ds = state.dataset || {};
       const order = state.botMode === "sim" && Array.isArray(ds.strategy_order) ? ds.strategy_order : null;
