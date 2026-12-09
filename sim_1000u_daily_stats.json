@@ -1,6 +1,6 @@
 {
   "bot": "模擬倉位機（1000U・500U・250U 5x / 1000U 20x，逐倉・每單5U；漲勢做多 1x）",
-  "updated_at": "2026-12-09 13:03:27",
+  "updated_at": "2026-12-09 13:08:29",
   "source_file": "sim_1000u_trades_log.csv",
   "capital_per_strategy": 1000.0,
   "first_entry_time": "2026-12-06 09:15:04",
@@ -1942,10 +1942,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": -0.04,
-          "pnl_usdt": -0.38,
-          "trades": 3,
-          "win_rate": 33.3
+          "daily_pct": 0.03,
+          "pnl_usdt": 0.25,
+          "trades": 4,
+          "win_rate": 50.0
         }
       ],
       "risk_control": [
@@ -2154,10 +2154,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": -0.04,
-          "pnl_usdt": -0.38,
-          "trades": 3,
-          "win_rate": 33.3
+          "daily_pct": 0.03,
+          "pnl_usdt": 0.25,
+          "trades": 4,
+          "win_rate": 50.0
         }
       ]
     },
@@ -4097,10 +4097,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": 0.05,
-          "pnl_usdt": 0.5,
-          "trades": 2,
-          "win_rate": 50.0
+          "daily_pct": -0.05,
+          "pnl_usdt": -0.5,
+          "trades": 3,
+          "win_rate": 33.3
         }
       ],
       "risk_control": [
@@ -4309,10 +4309,10 @@
         },
         {
           "date": "2026-12-09",
-          "daily_pct": 0.05,
-          "pnl_usdt": 0.5,
-          "trades": 2,
-          "win_rate": 50.0
+          "daily_pct": -0.05,
+          "pnl_usdt": -0.5,
+          "trades": 3,
+          "win_rate": 33.3
         }
       ]
     },
@@ -4758,10 +4758,10 @@
       "source_file": "sim_1000u_trades_log.csv",
       "first_entry_time": "2026-12-06 09:15:04",
       "last_entry_time": "2026-12-09 13:00:12",
-      "open_count": 44,
-      "net_usdt": 43.74,
-      "net_roi_pct": 0.4,
-      "equity": 11043.74,
+      "open_count": 42,
+      "net_usdt": 46.41,
+      "net_roi_pct": 0.42,
+      "equity": 11046.41,
       "strategies": {
         "S1": {
           "id": "S1",
@@ -6699,10 +6699,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.04,
-              "pnl_usdt": -0.38,
-              "trades": 3,
-              "win_rate": 33.3
+              "daily_pct": 0.03,
+              "pnl_usdt": 0.25,
+              "trades": 4,
+              "win_rate": 50.0
             }
           ],
           "risk_control": [
@@ -6911,10 +6911,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.04,
-              "pnl_usdt": -0.38,
-              "trades": 3,
-              "win_rate": 33.3
+              "daily_pct": 0.03,
+              "pnl_usdt": 0.25,
+              "trades": 4,
+              "win_rate": 50.0
             }
           ]
         },
@@ -8854,10 +8854,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.05,
-              "pnl_usdt": 0.5,
-              "trades": 2,
-              "win_rate": 50.0
+              "daily_pct": -0.05,
+              "pnl_usdt": -0.5,
+              "trades": 3,
+              "win_rate": 33.3
             }
           ],
           "risk_control": [
@@ -9066,10 +9066,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 0.05,
-              "pnl_usdt": 0.5,
-              "trades": 2,
-              "win_rate": 50.0
+              "daily_pct": -0.05,
+              "pnl_usdt": -0.5,
+              "trades": 3,
+              "win_rate": 33.3
             }
           ]
         },
@@ -9528,10 +9528,10 @@
       "source_file": "sim_500u_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
       "last_entry_time": "2026-12-09 13:00:13",
-      "open_count": 671,
-      "net_usdt": -81.88,
-      "net_roi_pct": -1.49,
-      "equity": 5418.12,
+      "open_count": 668,
+      "net_usdt": -68.82,
+      "net_roi_pct": -1.25,
+      "equity": 5431.18,
       "strategies": {
         "S1": {
           "id": "S1",
@@ -11038,10 +11038,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 1.12,
-              "pnl_usdt": 5.61,
-              "trades": 152,
-              "win_rate": 44.7
+              "daily_pct": 1.27,
+              "pnl_usdt": 6.36,
+              "trades": 153,
+              "win_rate": 45.1
             }
           ],
           "risk_control": [
@@ -11250,10 +11250,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 1.12,
-              "pnl_usdt": 5.61,
-              "trades": 152,
-              "win_rate": 44.7
+              "daily_pct": 1.27,
+              "pnl_usdt": 6.36,
+              "trades": 153,
+              "win_rate": 45.1
             }
           ]
         },
@@ -11469,10 +11469,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.1,
-              "pnl_usdt": -0.48,
-              "trades": 300,
-              "win_rate": 44.3
+              "daily_pct": 0.03,
+              "pnl_usdt": 0.14,
+              "trades": 301,
+              "win_rate": 44.5
             }
           ],
           "risk_control": [
@@ -11681,10 +11681,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -0.1,
-              "pnl_usdt": -0.48,
-              "trades": 300,
-              "win_rate": 44.3
+              "daily_pct": 0.03,
+              "pnl_usdt": 0.14,
+              "trades": 301,
+              "win_rate": 44.5
             }
           ]
         },
@@ -13193,10 +13193,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -2.55,
-              "pnl_usdt": -12.74,
-              "trades": 141,
-              "win_rate": 23.4
+              "daily_pct": -2.65,
+              "pnl_usdt": -13.24,
+              "trades": 142,
+              "win_rate": 23.2
             }
           ],
           "risk_control": [
@@ -13405,10 +13405,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -2.55,
-              "pnl_usdt": -12.74,
-              "trades": 141,
-              "win_rate": 23.4
+              "daily_pct": -2.65,
+              "pnl_usdt": -13.24,
+              "trades": 142,
+              "win_rate": 23.2
             }
           ]
         },
@@ -14298,10 +14298,10 @@
       "source_file": "sim_250u_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
       "last_entry_time": "2026-12-09 13:00:10",
-      "open_count": 419,
-      "net_usdt": -38.85,
-      "net_roi_pct": -1.41,
-      "equity": 2711.15,
+      "open_count": 417,
+      "net_usdt": -32.16,
+      "net_roi_pct": -1.17,
+      "equity": 2717.84,
       "strategies": {
         "S1": {
           "id": "S1",
@@ -14515,10 +14515,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -1.73,
-              "pnl_usdt": -4.33,
-              "trades": 78,
-              "win_rate": 38.5
+              "daily_pct": -1.93,
+              "pnl_usdt": -4.83,
+              "trades": 79,
+              "win_rate": 38.0
             }
           ],
           "risk_control": [
@@ -14727,10 +14727,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -1.73,
-              "pnl_usdt": -4.33,
-              "trades": 78,
-              "win_rate": 38.5
+              "daily_pct": -1.93,
+              "pnl_usdt": -4.83,
+              "trades": 79,
+              "win_rate": 38.0
             }
           ]
         },
@@ -15808,10 +15808,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 2.35,
-              "pnl_usdt": 5.87,
-              "trades": 109,
-              "win_rate": 46.8
+              "daily_pct": 2.65,
+              "pnl_usdt": 6.62,
+              "trades": 110,
+              "win_rate": 47.3
             }
           ],
           "risk_control": [
@@ -16020,10 +16020,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 2.35,
-              "pnl_usdt": 5.87,
-              "trades": 109,
-              "win_rate": 46.8
+              "daily_pct": 2.65,
+              "pnl_usdt": 6.62,
+              "trades": 110,
+              "win_rate": 47.3
             }
           ]
         },
@@ -19068,10 +19068,10 @@
       "source_file": "sim_1000u_20x_trades_log.csv",
       "first_entry_time": "2026-12-07 22:05:27",
       "last_entry_time": "2026-12-09 13:00:12",
-      "open_count": 737,
-      "net_usdt": -268.9,
-      "net_roi_pct": -2.44,
-      "equity": 10731.1,
+      "open_count": 733,
+      "net_usdt": -213.82,
+      "net_roi_pct": -1.94,
+      "equity": 10786.18,
       "strategies": {
         "S1": {
           "id": "S1",
@@ -20578,10 +20578,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 2.64,
-              "pnl_usdt": 26.44,
-              "trades": 155,
-              "win_rate": 45.2
+              "daily_pct": 2.94,
+              "pnl_usdt": 29.44,
+              "trades": 156,
+              "win_rate": 45.5
             }
           ],
           "risk_control": [
@@ -20790,10 +20790,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 2.64,
-              "pnl_usdt": 26.44,
-              "trades": 155,
-              "win_rate": 45.2
+              "daily_pct": 2.94,
+              "pnl_usdt": 29.44,
+              "trades": 156,
+              "win_rate": 45.5
             }
           ]
         },
@@ -21009,10 +21009,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 2.33,
-              "pnl_usdt": 23.26,
-              "trades": 441,
-              "win_rate": 45.6
+              "daily_pct": 2.58,
+              "pnl_usdt": 25.76,
+              "trades": 442,
+              "win_rate": 45.7
             }
           ],
           "risk_control": [
@@ -21221,10 +21221,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": 2.33,
-              "pnl_usdt": 23.26,
-              "trades": 441,
-              "win_rate": 45.6
+              "daily_pct": 2.58,
+              "pnl_usdt": 25.76,
+              "trades": 442,
+              "win_rate": 45.7
             }
           ]
         },
@@ -22733,10 +22733,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -8.69,
-              "pnl_usdt": -86.95,
-              "trades": 187,
-              "win_rate": 21.9
+              "daily_pct": -8.39,
+              "pnl_usdt": -83.95,
+              "trades": 189,
+              "win_rate": 22.2
             }
           ],
           "risk_control": [
@@ -22945,10 +22945,10 @@
             },
             {
               "date": "2026-12-09",
-              "daily_pct": -8.69,
-              "pnl_usdt": -86.95,
-              "trades": 187,
-              "win_rate": 21.9
+              "daily_pct": -8.39,
+              "pnl_usdt": -83.95,
+              "trades": 189,
+              "win_rate": 22.2
             }
           ]
         },
@@ -23839,9 +23839,9 @@
       "first_entry_time": "2026-12-08 12:01:49",
       "last_entry_time": "2026-12-09 12:05:38",
       "open_count": 17,
-      "net_usdt": 4.81,
-      "net_roi_pct": 0.1,
-      "equity": 5004.81,
+      "net_usdt": 5.86,
+      "net_roi_pct": 0.12,
+      "equity": 5005.86,
       "strategies": {
         "ALL": {
           "id": "ALL",
