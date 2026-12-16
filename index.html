@@ -394,6 +394,68 @@
       font-size: 0.76rem;
       text-align: center;
     }
+    /* ===== 📅 日曆績效 ===== */
+    .cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cal-title { font-size: 1rem; font-weight: 700; text-align: center; flex: 1 1 auto; }
+    .cal-nav { min-width: 40px; justify-content: center; }
+    .cal-nav:disabled { opacity: 0.3; cursor: default; }
+    .cal-sub { font-size: 0.8rem; color: var(--muted); text-align: center; margin-bottom: 10px; }
+    .cal-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cal-summary .kpi { padding: 8px; border-radius: 11px; }
+    .cal-summary .kpi .label { font-size: 0.7rem; margin-bottom: 3px; }
+    .cal-summary .kpi .val { font-size: 0.98rem; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .cal-wd { text-align: center; font-size: 0.72rem; color: var(--muted); padding: 2px 0 4px; }
+    .cal-wd.sun { color: #f87171; }
+    .cal-cell {
+      min-height: 62px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .cal-cell.blank { visibility: hidden; }
+    .cal-cell.out { opacity: 0.35; cursor: default; }
+    .cal-cell.today { border: 2px solid var(--accent); }
+    .cal-cell.sel { outline: 2px solid #fbbf24; outline-offset: -2px; }
+    .cal-day { font-size: 0.7rem; color: var(--muted); align-self: flex-start; padding-left: 2px; }
+    .cal-pnl { font-size: 0.8rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .cal-cnt { font-size: 0.62rem; color: #cbd5e1; white-space: nowrap; }
+    .cal-detail {
+      margin-top: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    @media (max-width: 420px) {
+      .cal-cell { min-height: 54px; }
+      .cal-pnl { font-size: 0.72rem; }
+      .cal-summary .kpi .val { font-size: 0.86rem; }
+    }
   </style>
 </head>
 <body>
@@ -454,6 +516,10 @@
       <div class="split-selector">
         <div class="left-strategies" id="strategyPills"></div>
         <div class="right-controls">
+          <div class="seg-group" role="group" aria-label="檢視方式切換">
+            <button class="seg-btn active" data-view="chart">📈 線圖</button>
+            <button class="seg-btn" data-view="calendar">📅 日曆</button>
+          </div>
           <div class="seg-group" role="group" aria-label="天數區間切換">
             <button class="seg-btn active" data-days="7">7 天</button>
             <button class="seg-btn" data-days="15">15 天</button>
@@ -478,7 +544,25 @@
       </div>
     </div>
 
-    <div class="kpis">
+    <div class="card" id="calendarCard" style="display:none;">
+      <div class="cal-head">
+        <button class="btn cal-nav" id="calPrev" aria-label="上個月">◀</button>
+        <div class="cal-title" id="calTitle">--</div>
+        <button class="btn cal-nav" id="calNext" aria-label="下個月">▶</button>
+      </div>
+      <div class="cal-sub" id="calSub">--</div>
+      <div class="cal-summary">
+        <div class="kpi"><div class="label">本月累計</div><div class="val" id="calMonthPct">--</div></div>
+        <div class="kpi"><div class="label">成交筆數</div><div class="val flat" id="calMonthCnt">--</div></div>
+        <div class="kpi"><div class="label">勝率</div><div class="val flat" id="calMonthWin">--</div></div>
+        <div class="kpi"><div class="label">賺 / 賠天數</div><div class="val flat" id="calMonthDays">--</div></div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-detail" id="calDetail">點任一天看當天明細</div>
+      <div class="help-text">每格：當天日期、當日盈虧 %（綠賺紅賠，顏色越深數字越大）、成交筆數；藍框是今天。算法和線圖一樣：已平倉的單，歸在平倉那天。灰色是還沒有資料的日子（最多保留最近約 3 個月）。</div>
+    </div>
+
+    <div class="kpis" id="kpiRow">
       <div class="kpi">
         <div class="label" id="kpiTotalLabel">區間累計盈虧</div>
         <div class="val" id="kpiTotalVal">--</div>
@@ -497,7 +581,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="chartCard">
       <div class="chart-meta">
         <div class="chart-title" id="chartHeading">策略1_凱皇73.7%優化｜近 7 天・當日盈虧 %</div>
         <div id="chartSubInfo">單一策略獨立線性視圖（不與其他策略重疊）</div>
@@ -507,7 +591,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="tableCard">
       <div style="font-weight:700; font-size:0.95rem; margin-bottom:8px;" id="tableHeading">每日盈虧明細（%）</div>
       <div class="table-wrap">
         <table>
@@ -639,7 +723,10 @@
       simAccount: localStorage.getItem("sim_account") || "1000",
       simRaw: null,
       pollSec: Number(localStorage.getItem("bot1_poll_sec") || "60"),
-      pollTimer: null
+      pollTimer: null,
+      view: localStorage.getItem("dash_view") === "calendar" ? "calendar" : "chart",
+      calMonth: "",       // "YYYY-MM"，空白 = 資料裡最新的月份
+      calSel: ""          // 點選的日期
     };
 
     let chartInstance = null;
@@ -925,12 +1012,146 @@
       if (g) g.style.display = state.botMode === "sim" ? "flex" : "none";
     }
 
+    // ===== 📅 日曆績效：同一份每日資料（JSON 的 daily_pct / trades / win_rate），排成月曆 =====
+    const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+
+    function fmtCalPct(v) {
+      const a = Math.abs(v);
+      const txt = a >= 100 ? a.toFixed(0) : (a >= 10 ? a.toFixed(1) : a.toFixed(2));
+      return `${v > 0 ? "+" : (v < 0 ? "-" : "")}${txt}`;
+    }
+
+    function calendarMonths(arr) {
+      return [...new Set(arr.map(it => String(it.date || "").slice(0, 7)).filter(m => m.length === 7))].sort();
+    }
+
+    function calendarData(strategy) {
+      const arr = strategy[state.group] || strategy.original || [];
+      const byDate = {};
+      arr.forEach(it => { if (it && it.date) byDate[it.date] = it; });
+      return { arr, byDate, months: calendarMonths(arr) };
+    }
+
+    function calCellColor(v, maxAbs) {
+      if (!v || Math.abs(v) < 0.0001 || maxAbs <= 0) return "";
+      const a = (0.14 + 0.6 * Math.min(1, Math.abs(v) / maxAbs)).toFixed(2);
+      return v > 0 ? `rgba(34, 197, 94, ${a})` : `rgba(239, 68, 68, ${a})`;
+    }
+
+    function calDetailText(dateStr, it) {
+      const d = new Date(`${dateStr}T12:00:00`);
+      const head = `${dateStr.slice(5).replace("-", "/")}（${WEEKDAYS[d.getDay()]}）`;
+      if (!it) return `${head}：還沒有這天的資料`;
+      const v = Number(it.daily_pct || 0);
+      const usdt = it.pnl_usdt !== undefined ? `｜${Number(it.pnl_usdt) > 0 ? "+" : ""}${Number(it.pnl_usdt).toFixed(2)} U` : "";
+      return `${head}：當日盈虧 <b class="${colorClass(v)}">${fmtPct(v)}</b>${usdt}｜${it.trades || 0} 筆｜勝率 ${it.trades ? it.win_rate : 0}%`;
+    }
+
+    function renderCalendar(strategy) {
+      const { byDate, months } = calendarData(strategy);
+      const grid = document.getElementById("calGrid");
+      if (!months.length) {
+        document.getElementById("calTitle").textContent = "尚無資料";
+        document.getElementById("calSub").textContent = strategy.name || "";
+        grid.innerHTML = "";
+        ["calMonthPct", "calMonthCnt", "calMonthWin", "calMonthDays"].forEach(id => { document.getElementById(id).textContent = "--"; });
+        document.getElementById("calPrev").disabled = true;
+        document.getElementById("calNext").disabled = true;
+        return;
+      }
+      if (!months.includes(state.calMonth)) state.calMonth = months[months.length - 1];
+      const ym = state.calMonth;
+      const mi = months.indexOf(ym);
+      document.getElementById("calPrev").disabled = mi <= 0;
+      document.getElementById("calNext").disabled = mi >= months.length - 1;
+      const [yy, mm] = ym.split("-").map(Number);
+      document.getElementById("calTitle").textContent = `${yy} 年 ${mm} 月`;
+      const groupLabel = state.botMode === "sim"
+        ? `模擬 ${state.dataset.accountLabel || "1000U・5x"}`
+        : (state.group === "original" ? "原版" : "自選風控對照");
+      document.getElementById("calSub").textContent = `${strategy.name}（${groupLabel}）`;
+
+      const daysInMonth = new Date(yy, mm, 0).getDate();
+      const firstWd = new Date(yy, mm - 1, 1).getDay();
+      const today = String(state.dataset.updated_at || "").slice(0, 10);
+      let sum = 0, cnt = 0, wins = 0, upDays = 0, downDays = 0, maxAbs = 0;
+      const items = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${ym}-${String(d).padStart(2, "0")}`;
+        const it = byDate[ds];
+        items.push({ ds, d, it });
+        if (!it) continue;
+        const v = Number(it.daily_pct || 0);
+        const n = Number(it.trades || 0);
+        sum += v; cnt += n; wins += Math.round(n * Number(it.win_rate || 0) / 100);
+        if (v > 0.0001) upDays++; else if (v < -0.0001) downDays++;
+        maxAbs = Math.max(maxAbs, Math.abs(v));
+      }
+      const sumEl = document.getElementById("calMonthPct");
+      sumEl.textContent = fmtPct(sum);
+      sumEl.className = `val ${colorClass(sum)}`;
+      document.getElementById("calMonthCnt").textContent = `${cnt} 筆`;
+      document.getElementById("calMonthWin").textContent = cnt ? `${(wins / cnt * 100).toFixed(1)}%` : "--";
+      document.getElementById("calMonthDays").innerHTML = `<span class="pos">${upDays}</span> / <span class="neg">${downDays}</span>`;
+
+      let html = WEEKDAYS.map((w, i) => `<div class="cal-wd${i === 0 ? " sun" : ""}">${w}</div>`).join("");
+      for (let i = 0; i < firstWd; i++) html += `<div class="cal-cell blank"></div>`;
+      items.forEach(({ ds, d, it }) => {
+        const cls = ["cal-cell"];
+        if (!it) cls.push("out");
+        if (ds === today) cls.push("today");
+        if (ds === state.calSel) cls.push("sel");
+        if (!it) {
+          html += `<div class="${cls.join(" ")}" data-date="${ds}"><span class="cal-day">${d}</span><span class="cal-pnl">&nbsp;</span><span class="cal-cnt">&nbsp;</span></div>`;
+          return;
+        }
+        const v = Number(it.daily_pct || 0);
+        const n = Number(it.trades || 0);
+        const bg = calCellColor(v, maxAbs);
+        const pnlTxt = n || Math.abs(v) > 0.0001 ? fmtCalPct(v) : "–";
+        html += `<div class="${cls.join(" ")}" data-date="${ds}" style="${bg ? `background:${bg};` : ""}">`
+          + `<span class="cal-day">${d}</span>`
+          + `<span class="cal-pnl ${bg ? "" : colorClass(v)}">${pnlTxt}</span>`
+          + `<span class="cal-cnt">${n ? `${n}筆` : "&nbsp;"}</span></div>`;
+      });
+      grid.innerHTML = html;
+      grid.querySelectorAll(".cal-cell[data-date]").forEach(el => {
+        el.onclick = () => {
+          state.calSel = el.dataset.date;
+          renderCalendar(strategy);
+        };
+      });
+      const detail = document.getElementById("calDetail");
+      detail.innerHTML = state.calSel && state.calSel.startsWith(ym)
+        ? calDetailText(state.calSel, byDate[state.calSel])
+        : "點任一天看當天明細";
+    }
+
+    function applyViewVisibility() {
+      const cal = state.view === "calendar";
+      document.getElementById("calendarCard").style.display = cal ? "block" : "none";
+      ["kpiRow", "chartCard", "tableCard"].forEach(id => {
+        document.getElementById(id).style.display = cal ? "none" : "";
+      });
+      ['[aria-label="天數區間切換"]', '[aria-label="指標模式切換"]'].forEach(sel => {
+        const g = document.querySelector(sel);
+        if (g) { g.style.opacity = cal ? "0.35" : "1"; g.style.pointerEvents = cal ? "none" : "auto"; }
+      });
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+    }
+
     function renderAll() {
       renderStrategyPills();
+      applyViewVisibility();
       const { strategy, rows } = getSlicedSeries();
       renderKPIs(strategy, rows);
-      renderChart(strategy, rows);
-      renderTable(strategy, rows);
+      if (state.view === "calendar") {
+        const full = (state.dataset.strategies || {})[state.strategyId] || strategy;
+        renderCalendar(full);
+      } else {
+        renderChart(strategy, rows);
+        renderTable(strategy, rows);
+      }
       updateStatusPill();
     }
 
@@ -1005,6 +1226,28 @@
         }
       };
     });
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.onclick = () => {
+        state.view = btn.dataset.view;
+        localStorage.setItem("dash_view", state.view);
+        renderAll();
+      };
+    });
+
+    function shiftCalMonth(step) {
+      const st = (state.dataset.strategies || {})[state.strategyId];
+      if (!st) return;
+      const months = calendarData(st).months;
+      const i = months.indexOf(state.calMonth) + step;
+      if (i >= 0 && i < months.length) {
+        state.calMonth = months[i];
+        state.calSel = "";
+        renderAll();
+      }
+    }
+    document.getElementById("calPrev").onclick = () => shiftCalMonth(-1);
+    document.getElementById("calNext").onclick = () => shiftCalMonth(1);
 
     document.querySelectorAll('[data-days]').forEach(btn => {
       btn.onclick = () => {
