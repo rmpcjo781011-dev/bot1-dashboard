@@ -462,7 +462,7 @@
   <div class="app">
     <div class="topbar">
       <div class="brand">
-        <h1>📈 機器人一號｜單一策略線性績效</h1>
+        <h1>📈 幣圈機器人｜策略績效看板</h1>
         <div class="live-pill">
           <span class="dot"></span>
           <span id="statusText">資料載入中…</span>
@@ -502,9 +502,11 @@
     <div class="card">
       <div style="margin-bottom:10px;">
         <div class="seg-group" style="display:flex; width:100%;" role="group" aria-label="機器人來源切換">
-          <button class="seg-btn active" data-bot="bot1" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🤖 機器人一號（策略績效）</button>
-          <button class="seg-btn" data-bot="sim" style="flex:1 1 0; padding:8px 6px; font-size:0.8rem;">🧪 模擬倉位機（五種倉位）</button>
+          <button class="seg-btn active" data-bot="bot1" style="flex:1 1 0; padding:8px 4px; font-size:0.78rem;">🤖 機器人一號</button>
+          <button class="seg-btn" data-bot="sim" style="flex:1 1 0; padding:8px 4px; font-size:0.78rem;">🧪 模擬倉位機</button>
+          <button class="seg-btn" data-bot="bot4" style="flex:1 1 0; padding:8px 4px; font-size:0.78rem;">🧬 機器人四號</button>
         </div>
+        <div class="seg-group" id="bot4GroupGroup" style="display:none; width:100%; margin-top:8px; flex-wrap:wrap; gap:4px;" role="group" aria-label="機器人四號組別切換"></div>
         <div class="seg-group" id="simAccountGroup" style="display:none; width:100%; margin-top:8px; flex-wrap:wrap; gap:4px;" role="group" aria-label="模擬倉位切換">
           <button class="seg-btn" data-sim-account="1000" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">1000U・5x</button>
           <button class="seg-btn" data-sim-account="500" style="flex:1 1 0; padding:7px 4px; font-size:0.78rem;">500U・5x</button>
@@ -708,6 +710,7 @@
 
     const BOT1_DEFAULT_URL = "https://raw.githubusercontent.com/rmpcjo781011-dev/bot1-dashboard/main/bot1_daily_stats.json";
     const SIM_DEFAULT_URL = "https://raw.githubusercontent.com/rmpcjo781011-dev/bot1-dashboard/main/sim_1000u_daily_stats.json";
+    const BOT4_DEFAULT_URL = "https://raw.githubusercontent.com/rmpcjo781011-dev/bot1-dashboard/main/bot4_daily_stats.json";
 
     const state = {
       botMode: "bot1",
@@ -722,6 +725,9 @@
       simUrl: localStorage.getItem("sim_json_url") || SIM_DEFAULT_URL,
       simAccount: localStorage.getItem("sim_account") || "1000",
       simRaw: null,
+      bot4Url: localStorage.getItem("bot4_json_url") || BOT4_DEFAULT_URL,
+      bot4Account: localStorage.getItem("bot4_account") || "",
+      bot4Raw: null,
       pollSec: Number(localStorage.getItem("bot1_poll_sec") || "60"),
       pollTimer: null,
       view: localStorage.getItem("dash_view") === "calendar" ? "calendar" : "chart",
@@ -745,8 +751,8 @@
     // 目前可選的策略清單：模擬倉位機照 JSON 的 strategy_order（漲勢做多那組是 ALL + UP1~UP5），機器人一號用 S1~S11
     function currentStrategyList() {
       const ds = state.dataset || {};
-      const order = state.botMode === "sim" && Array.isArray(ds.strategy_order) ? ds.strategy_order : null;
-      if (!order || !order.length) return STRATEGIES;
+      const order = state.botMode !== "bot1" && Array.isArray(ds.strategy_order) ? ds.strategy_order : null;
+      if (!order || !order.length) return state.botMode === "bot4" ? STRATEGIES.slice(0, 7) : STRATEGIES;   // 四號只有策略1～7
       const sts = ds.strategies || {};
       return order.map(id => {
         const known = STRATEGIES.find(s => s.id === id);
@@ -843,9 +849,7 @@
 
     function renderChart(strategy, rows) {
       const metricLabel = state.metric === "daily" ? "當日盈虧 %" : "累計盈虧 %";
-      const groupLabel = state.botMode === "sim"
-        ? `模擬 ${state.dataset.accountLabel || "1000U・5x"} 逐倉`
-        : (state.group === "original" ? "原版" : "自選風控對照");
+      const groupLabel = groupLabelText(true);
       const totalCumNow = rows.length ? rows[rows.length - 1].cumulative_pct : 0;
       const lightIcon = totalCumNow > 0 ? "🟢" : (totalCumNow < 0 ? "🔴" : "⚪");
       document.getElementById("chartHeading").textContent =
@@ -952,6 +956,12 @@
       });
     }
 
+    function groupLabelText(long) {
+      if (state.botMode === "sim") return `模擬 ${state.dataset.accountLabel || "1000U・5x"}${long ? " 逐倉" : ""}`;
+      if (state.botMode === "bot4") return `機器人四號 ${state.dataset.accountLabel || ""}`.trim();
+      return state.group === "original" ? "原版" : "自選風控對照";
+    }
+
     function renderTable(strategy, rows) {
       const tbody = document.getElementById("dailyTableBody");
       const reversed = [...rows].reverse();
@@ -975,6 +985,8 @@
       const ds = state.dataset;
       if (ds.isSample) {
         el.textContent = "⚠️ 樣本展示模式（亂數假資料，不是真實績效）";
+      } else if (state.lastError && state.botMode === "bot4" && ds.isEmpty && /404/.test(state.lastError)) {
+        el.textContent = "⚠️ 機器人四號還沒上傳資料（bot4_daily_stats.json），等四號新版部署後就會出現";
       } else if (state.lastError) {
         el.textContent = ds.isEmpty
           ? `⚠️ 連線失敗（${state.lastError}）・目前沒有資料`
@@ -1007,9 +1019,42 @@
       });
     }
 
+    // 機器人四號：JSON 的 "accounts" 是四號的各組（例如 現有組 / 規則調參 / Claude 優化），按鈕依 JSON 動態產生
+    function applyBot4Account() {
+      const json = state.bot4Raw;
+      if (!json) return;
+      const accs = json.accounts || {};
+      const keys = Object.keys(accs);
+      let key = state.bot4Account;
+      if (!accs[key]) key = accs[json.default_account] ? json.default_account : (keys[0] || "");
+      state.bot4Account = key;
+      const acc = accs[key];
+      state.dataset = acc
+        ? { ...json, strategies: acc.strategies || {}, strategy_order: acc.strategy_order || null, accountKey: key,
+            accountLabel: acc.label || key, isSample: false, isEmpty: false, mode: "bot4" }
+        : { ...json, strategy_order: json.strategy_order || null, accountLabel: "", isSample: false, isEmpty: false, mode: "bot4" };
+      const g = document.getElementById("bot4GroupGroup");
+      g.innerHTML = "";
+      keys.forEach(k => {
+        const b = document.createElement("button");
+        b.className = `seg-btn${k === key ? " active" : ""}`;
+        b.style.cssText = "flex:1 1 0; padding:7px 4px; font-size:0.78rem;";
+        b.textContent = accs[k].label || k;
+        b.onclick = () => {
+          state.bot4Account = k;
+          localStorage.setItem("bot4_account", k);
+          applyBot4Account();
+          renderAll();
+        };
+        g.appendChild(b);
+      });
+    }
+
     function syncSimAccountVisibility() {
       const g = document.getElementById("simAccountGroup");
       if (g) g.style.display = state.botMode === "sim" ? "flex" : "none";
+      const g4 = document.getElementById("bot4GroupGroup");
+      if (g4) g4.style.display = state.botMode === "bot4" && g4.children.length > 1 ? "flex" : "none";
     }
 
     // ===== 📅 日曆績效：同一份每日資料（JSON 的 daily_pct / trades / win_rate），排成月曆 =====
@@ -1066,9 +1111,7 @@
       document.getElementById("calNext").disabled = mi >= months.length - 1;
       const [yy, mm] = ym.split("-").map(Number);
       document.getElementById("calTitle").textContent = `${yy} 年 ${mm} 月`;
-      const groupLabel = state.botMode === "sim"
-        ? `模擬 ${state.dataset.accountLabel || "1000U・5x"}`
-        : (state.group === "original" ? "原版" : "自選風控對照");
+      const groupLabel = groupLabelText(false);
       document.getElementById("calSub").textContent = `${strategy.name}（${groupLabel}）`;
 
       const daysInMonth = new Date(yy, mm, 0).getDate();
@@ -1156,7 +1199,7 @@
     }
 
     async function fetchRemoteData() {
-      const targetUrl = state.botMode === "sim" ? state.simUrl : state.jsonUrl;
+      const targetUrl = state.botMode === "sim" ? state.simUrl : (state.botMode === "bot4" ? state.bot4Url : state.jsonUrl);
       if (!targetUrl) {
         state.lastError = "尚未設定資料網址";
         state.dataset = emptyDataset(state.botMode);
@@ -1172,6 +1215,10 @@
         if (state.botMode === "sim") {
           state.simRaw = json;
           applySimAccount();
+        } else if (state.botMode === "bot4") {
+          state.bot4Raw = json;
+          applyBot4Account();
+          syncSimAccountVisibility();
         } else {
           state.dataset = { ...json, isSample: false, isEmpty: false, mode: state.botMode };
         }
@@ -1206,8 +1253,9 @@
         state.botMode = btn.dataset.bot;
         const groupGroup = document.querySelector('[aria-label="策略版本對照切換"]');
         if (groupGroup) {
-          groupGroup.style.opacity = state.botMode === "sim" ? "0.45" : "1";
-          groupGroup.style.pointerEvents = state.botMode === "sim" ? "none" : "auto";
+          // 原版 / 自選風控對照只有機器人一號有
+          groupGroup.style.opacity = state.botMode !== "bot1" ? "0.45" : "1";
+          groupGroup.style.pointerEvents = state.botMode !== "bot1" ? "none" : "auto";
         }
         syncSimAccountVisibility();
         fetchRemoteData();
