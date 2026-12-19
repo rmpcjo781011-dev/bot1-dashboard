@@ -351,49 +351,66 @@
       -webkit-backdrop-filter: none !important;
     }
 
+    /* 策略在上（三排、可左右滑），選項在下（兩欄橫排），手機一個畫面就看得到策略＋選項＋績效 */
     .split-selector {
-      display: grid;
-      grid-template-columns: minmax(145px, 44%) minmax(0, 56%);
-      gap: 10px;
-      align-items: start;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .left-strategies {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: 46%;
       gap: 6px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding-bottom: 4px;
     }
 
     .left-strategies .pill {
       width: 100%;
+      min-width: 0;
       text-align: left;
-      padding: 8px 10px;
+      padding: 7px 10px;
       font-size: 0.79rem;
       border-radius: 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      scroll-snap-align: start;
     }
 
+    /* 第三欄露出一小截，看得出來可以往右滑 */
+
     .right-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
       align-items: stretch;
     }
 
     .right-controls .seg-group {
       display: flex;
       width: 100%;
+      margin-bottom: 0;
       justify-content: space-between;
     }
 
     .right-controls .seg-btn {
       flex: 1 1 0;
-      padding: 7px 6px;
-      font-size: 0.76rem;
+      padding: 6px 4px;
+      font-size: 0.74rem;
       text-align: center;
+      white-space: nowrap;
     }
+
+    .right-controls #todayPnlBox { grid-column: 1 / -1; }
+
     /* ===== 📅 日曆績效 ===== */
     .cal-head {
       display: flex;
@@ -452,7 +469,15 @@
       line-height: 1.5;
     }
     @media (max-width: 420px) {
-      .cal-cell { min-height: 54px; }
+      .cal-cell { min-height: 46px; padding: 3px 2px; }
+      .cal-grid { gap: 3px; }
+      .cal-head { margin-bottom: 4px; }
+      .cal-sub { margin-bottom: 6px; }
+      .cal-summary { margin-bottom: 6px; }
+      .cal-summary .kpi { padding: 6px; }
+      .topbar { margin-bottom: 8px; gap: 6px; }
+      .brand h1 { font-size: 1.05rem; }
+      .card { padding: 11px; margin-bottom: 9px; }
       .cal-pnl { font-size: 0.72rem; }
       .cal-summary .kpi .val { font-size: 0.86rem; }
     }
@@ -538,7 +563,7 @@
             <button class="seg-btn" data-group="risk_control">自選風控對照</button>
           </div>
 
-          <div id="todayPnlBox" style="background:var(--bg); border:1px solid var(--border); border-radius:11px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:700;">
+          <div id="todayPnlBox" style="background:var(--bg); border:1px solid var(--border); border-radius:11px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:700;">
             <span style="color:var(--muted);">今日盈虧</span>
             <span id="todayPnlVal" class="flat">--</span>
           </div>
@@ -768,9 +793,12 @@
 
     function renderStrategyPills() {
       const wrap = document.getElementById("strategyPills");
+      const keepScroll = wrap.scrollLeft;
       wrap.innerHTML = "";
       ensureStrategyInList();
-      currentStrategyList().forEach((st) => {
+      const list = currentStrategyList();
+      let activeBtn = null;
+      list.forEach((st) => {
         const btn = document.createElement("button");
         btn.className = `pill ${state.strategyId === st.id ? "active" : ""}`;
         btn.textContent = st.name;
@@ -780,8 +808,16 @@
           renderStrategyPills();
           renderAll();
         };
+        if (state.strategyId === st.id) activeBtn = btn;
         wrap.appendChild(btn);
       });
+      // 重畫按鈕後保持原本滑到的位置；選中的策略不在畫面內時（例如剛切換機器人），自動滑到它
+      wrap.scrollLeft = keepScroll;
+      if (activeBtn) {
+        const l = activeBtn.offsetLeft - wrap.offsetLeft, r = l + activeBtn.offsetWidth;
+        if (l < wrap.scrollLeft || r > wrap.scrollLeft + wrap.clientWidth) wrap.scrollLeft = l;
+      }
+
     }
 
     function getSlicedSeries() {
