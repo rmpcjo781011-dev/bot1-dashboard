@@ -572,6 +572,8 @@
       </div>
     </div>
 
+    <div class="help-text" id="methodNote" style="display:none; margin:0 4px 10px;"></div>
+
     <div class="kpis" id="accountRow" style="display:none;">
       <div class="kpi"><div class="label">💼 目前總資產</div><div class="val" id="accEquity">--</div><div class="label" id="accEquitySub"></div></div>
       <div class="kpi"><div class="label">可用餘額</div><div class="val flat" id="accFree">--</div><div class="label" id="accUsed"></div></div>
@@ -1065,6 +1067,14 @@
       }).join("");
     }
 
+    // 機器人一號改用新算法（K 棒確認收盤＋當下即時價進場）的起算時間，提醒新舊數字不能直接比
+    function renderMethodNote() {
+      const t = state.botMode === "bot1" ? String(state.dataset.entry_live_since || "") : "";
+      const el = document.getElementById("methodNote");
+      el.style.display = t ? "" : "none";
+      el.textContent = t ? `⚠️ ${t.slice(0, 16)} 起改用當下即時價進場；之前是用 K 棒收盤價，數字偏樂觀，前後不能直接比。` : "";
+    }
+
     function updateStatusPill() {
       const el = document.getElementById("statusText");
       const ds = state.dataset;
@@ -1277,6 +1287,7 @@
       applyViewVisibility();
       const { strategy, rows } = getSlicedSeries();
       renderAccount(strategy);
+      renderMethodNote();
       renderKPIs(strategy, rows);
       if (state.view === "calendar") {
         const full = (state.dataset.strategies || {})[state.strategyId] || strategy;
