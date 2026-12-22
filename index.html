@@ -556,6 +556,7 @@
           <div class="seg-group" role="group" aria-label="指標模式切換">
             <button class="seg-btn mode-btn active" data-metric="daily">當日盈虧 %</button>
             <button class="seg-btn mode-btn" data-metric="cumulative">累計盈虧 %</button>
+            <button class="seg-btn mode-btn" data-metric="balance" id="metricBalanceBtn" style="display:none;">總資產 U</button>
           </div>
 
           <div class="seg-group" role="group" aria-label="策略版本對照切換">
@@ -569,6 +570,13 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="kpis" id="accountRow" style="display:none;">
+      <div class="kpi"><div class="label">💼 目前總資產</div><div class="val" id="accEquity">--</div><div class="label" id="accEquitySub"></div></div>
+      <div class="kpi"><div class="label">可用餘額</div><div class="val flat" id="accFree">--</div><div class="label" id="accUsed"></div></div>
+      <div class="kpi"><div class="label">目前每單保證金</div><div class="val flat" id="accMargin">--</div><div class="label" id="accNext"></div></div>
+      <div class="kpi"><div class="label">最大回撤 / 手續費</div><div class="val flat" id="accDd">--</div><div class="label" id="accFee"></div></div>
     </div>
 
     <div class="card" id="calendarCard" style="display:none;">
@@ -627,6 +635,7 @@
               <th>日期</th>
               <th>當日盈虧 %</th>
               <th>區間累計 %</th>
+              <th id="thBalance" style="display:none;">總資產 U</th>
               <th>成交筆數</th>
               <th>當日勝率</th>
             </tr>
@@ -820,6 +829,39 @@
 
     }
 
+    // 第 i 天開始前的總資產；資料沒有 balance 欄位時回傳 0
+    function balanceBefore(arr, i) {
+      const it = arr[i];
+      if (!it || typeof it.balance !== "number") return 0;
+      return i > 0 ? Number(arr[i - 1].balance) : Number((it.balance - Number(it.pnl_usdt || 0)).toFixed(2));
+    }
+
+    function fmtU(v) { return `${Number(v || 0).toFixed(2)} U`; }
+
+    // 💼 總資產那一排：只有新版模擬倉的資料有 account 欄位
+    function renderAccount(strategy) {
+      const a = strategy.account;
+      const has = !!a;
+      document.getElementById("accountRow").style.display = has ? "" : "none";
+      document.getElementById("metricBalanceBtn").style.display = has ? "" : "none";
+      document.getElementById("thBalance").style.display = has ? "" : "none";
+      if (!has && state.metric === "balance") state.metric = "daily";
+      document.querySelectorAll("[data-metric]").forEach(b => b.classList.toggle("active", b.dataset.metric === state.metric));
+      if (!has) return;
+      const net = a.equity - a.start;
+      const eq = document.getElementById("accEquity");
+      eq.textContent = fmtU(a.equity);
+      eq.className = `val ${colorClass(net)}`;
+      document.getElementById("accEquitySub").textContent = `起始 ${a.start} U（${fmtPct(a.start > 0 ? net / a.start * 100 : 0)}）`;
+      document.getElementById("accFree").textContent = fmtU(a.free);
+      document.getElementById("accUsed").textContent = `持倉占用 ${fmtU(a.used_margin)}`;
+      document.getElementById("accMargin").textContent = a.margin_now ? `${a.margin_now} U` : "各策略不同";
+      document.getElementById("accNext").textContent = a.margin_now
+        ? `餘額到 ${Math.max(1500, (Math.floor(a.balance / 500) + 1) * 500)} U 升一階` : "";
+      document.getElementById("accDd").textContent = `${Number(a.max_drawdown_pct || 0).toFixed(1)}%`;
+      document.getElementById("accFee").textContent = `手續費＋滑價 ${fmtU(a.fees)}`;
+    }
+
     function getSlicedSeries() {
       const list = currentStrategyList();
       const meta = list.find(s => s.id === state.strategyId) || list[0];
@@ -829,15 +871,20 @@
       const fullArr = stObj[state.group] || stObj.original || [];
       const sliced = fullArr.slice(-state.days);
       let running = 0;
+      // 模擬倉有每天的總資產：累計 % 用「總資產 ÷ 區間開始時的總資產」算（複利），其他機器人照舊把每天的 % 相加
+      const startBal = balanceBefore(fullArr, fullArr.length - sliced.length);
       return {
         strategy: stObj,
         rows: sliced.map(item => {
           const dPct = Number(item.daily_pct || 0);
-          running = Number((running + dPct).toFixed(2));
+          running = startBal > 0
+            ? Number(((item.balance / startBal - 1) * 100).toFixed(2))
+            : Number((running + dPct).toFixed(2));
           return {
             date: item.date,
             daily_pct: dPct,
             cumulative_pct: running,
+            balance: item.balance,
             trades: item.trades ?? "-",
             win_rate: item.win_rate ?? "-"
           };
@@ -884,7 +931,8 @@
     }
 
     function renderChart(strategy, rows) {
-      const metricLabel = state.metric === "daily" ? "當日盈虧 %" : "累計盈虧 %";
+      const metricLabel = state.metric === "daily" ? "當日盈虧 %" : (state.metric === "balance" ? "總資產 U（已結算）" : "累計盈虧 %");
+      const isBal = state.metric === "balance";
       const groupLabel = groupLabelText(true);
       const totalCumNow = rows.length ? rows[rows.length - 1].cumulative_pct : 0;
       const lightIcon = totalCumNow > 0 ? "🟢" : (totalCumNow < 0 ? "🔴" : "⚪");
@@ -893,7 +941,7 @@
 
       const isDailyBar = state.metric === "daily";
       const labels = rows.map(r => r.date.slice(5));
-      const values = rows.map(r => isDailyBar ? r.daily_pct : r.cumulative_pct);
+      const values = rows.map(r => isDailyBar ? r.daily_pct : (isBal ? r.balance : r.cumulative_pct));
       const unifiedStroke = "#22c55e";
       const unifiedFill = "rgba(34, 197, 94, 0.14)";
       const barColors = values.map(v => v >= 0 ? "rgba(34, 197, 94, 0.78)" : "rgba(239, 68, 68, 0.78)");
@@ -963,7 +1011,7 @@
                   const r = rows[idx];
                   const val = Number(context.parsed.y || 0);
                   return [
-                    `${metricLabel}：${fmtPct(val)}`,
+                    `${metricLabel}：${isBal ? fmtU(val) : fmtPct(val)}`,
                     `當日盈虧：${fmtPct(r.daily_pct)}｜累計：${fmtPct(r.cumulative_pct)}`,
                     `成交：${r.trades} 筆｜勝率：${r.win_rate}%`
                   ];
@@ -979,7 +1027,7 @@
             y: {
               ticks: {
                 color: "#94a3b8",
-                callback: (v) => `${v > 0 ? "+" : ""}${v}%`
+                callback: (v) => isBal ? `${v}` : `${v > 0 ? "+" : ""}${v}%`
               },
               grid: {
                 color: (ctx) => ctx.tick && ctx.tick.value === 0
@@ -1009,6 +1057,7 @@
             <td>${r.date}</td>
             <td><span class="badge ${badgeCls}">${fmtPct(r.daily_pct)}</span></td>
             <td class="${cCls}" style="font-weight:700;">${fmtPct(r.cumulative_pct)}</td>
+            ${strategy.account ? `<td>${Number(r.balance).toFixed(2)}</td>` : ""}
             <td>${r.trades}</td>
             <td>${r.win_rate}%</td>
           </tr>
@@ -1129,7 +1178,7 @@
     }
 
     function renderCalendar(strategy) {
-      const { byDate, months } = calendarData(strategy);
+      const { arr, byDate, months } = calendarData(strategy);
       const grid = document.getElementById("calGrid");
       if (!months.length) {
         document.getElementById("calTitle").textContent = "尚無資料";
@@ -1166,6 +1215,10 @@
         if (v > 0.0001) upDays++; else if (v < -0.0001) downDays++;
         maxAbs = Math.max(maxAbs, Math.abs(v));
       }
+      // 有總資產資料就用「月底 ÷ 月初」算本月累計
+      const mIdx = arr.map((it, i) => (String(it.date).startsWith(ym) ? i : -1)).filter(i => i >= 0);
+      const mStart = balanceBefore(arr, mIdx[0]);
+      if (mStart > 0) sum = (arr[mIdx[mIdx.length - 1]].balance / mStart - 1) * 100;
       const sumEl = document.getElementById("calMonthPct");
       sumEl.textContent = fmtPct(sum);
       sumEl.className = `val ${colorClass(sum)}`;
@@ -1223,6 +1276,7 @@
       renderStrategyPills();
       applyViewVisibility();
       const { strategy, rows } = getSlicedSeries();
+      renderAccount(strategy);
       renderKPIs(strategy, rows);
       if (state.view === "calendar") {
         const full = (state.dataset.strategies || {})[state.strategyId] || strategy;
